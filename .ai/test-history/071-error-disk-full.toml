@@ -1,0 +1,8 @@
+id = "071"
+name = "Error Path: Disk Full / Insufficient Space"
+runner = "test_error_disk_full"
+priority = 11
+tags = ["error", "disk", "space", "p11"]
+
+[target]
+path = "V:\\filesUp\\.ai\\test-arena\\err-disk"

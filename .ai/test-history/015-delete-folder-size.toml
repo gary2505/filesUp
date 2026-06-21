@@ -1,0 +1,13 @@
+id = "DeleteSystem.Test8"
+name = "Folder Size Calculation Before Delete"
+runner = "test_folder_size_logging"
+restart = "normal"
+
+[description]
+what = "Verifies logical folder size is logged before deletion"
+how = "Create 500KB folder with 5 files, verify FOLDER_SIZE_CALC event shows byte count"
+expected = "llog.md contains FOLDER_SIZE_CALC event with size in bytes (512000 or similar)"
+
+[target]
+path = "W:\\Atest\\test-folder-size-8"
+type = "dir"

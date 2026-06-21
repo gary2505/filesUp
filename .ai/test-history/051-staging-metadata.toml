@@ -1,0 +1,13 @@
+id = "051"
+name = "Staging: Metadata Structure Validation"
+runner = "test_staging_metadata"
+restart = "normal"
+
+[description]
+what = "Verify staging folder structure and metadata JSON integrity"
+how = "create 20 files in staging → verify metadata.json at each level → validate all fields"
+expected = "Events: STAGING_STRUCTURE_CHECK, METADATA_VALID, STRUCTURE_COMPLETE. All metadata intact"
+
+[target]
+path = "W:\\Atest\\051-staging-metadata"
+type = "dir"

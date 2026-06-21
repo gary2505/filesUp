@@ -1,0 +1,353 @@
+// 🔍 SEARCH: "mssql column type spec" | "sql server type registry"
+// CRITICAL for next agent:
+// 1) IDENTITY maps to supportsAutoincrement=true — INT, BIGINT, SMALLINT, TINYINT
+// 2) NVARCHAR/VARCHAR/CHAR/VARBINARY require size from UI (size field in ColumnDef)
+// 3) DECIMAL/NUMERIC require precision (size) and optionally scale
+// 4) No STRICT, no WITHOUT ROWID — advancedOptions is empty
+// 5) schemaNames is only a safe starter list for the create-table picker; live/custom schemas are injected by CreateTablePanel from tree context
+// 6) supportsIfNotExists=false — MSSQL has no CREATE TABLE IF NOT EXISTS
+import { registerDriver, type DbDriverColumnSpec } from './db-column-types';
+
+const MSSQL_SPEC: DbDriverColumnSpec = {
+	driver: 'mssql',
+	label: 'SQL Server',
+	defaultType: 'NVARCHAR',
+	defaultSize: '50',
+	defaultScale: '',
+
+	collations: [
+		'SQL_Latin1_General_CP1_CI_AS',
+		'SQL_Latin1_General_CP1_CS_AS',
+		'Latin1_General_CI_AS',
+		'Latin1_General_CS_AS',
+		'Latin1_General_BIN',
+	],
+
+	supportsIfNotExists: false,
+	supportsSchemas: true,
+	schemaNames: ['dbo'],
+
+	advancedOptions: [],
+
+	typeGroups: [
+		{
+			groupLabel: 'Integer',
+			types: [
+				{
+					label: 'INT',
+					sqlToken: 'INT',
+					description: '4-byte signed integer. Supports IDENTITY.',
+					affinity: 'integer',
+					supportsAutoincrement: true,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'INT has no size.' },
+				},
+				{
+					label: 'BIGINT',
+					sqlToken: 'BIGINT',
+					description: '8-byte signed integer. Supports IDENTITY.',
+					affinity: 'integer',
+					supportsAutoincrement: true,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'BIGINT has no size.' },
+				},
+				{
+					label: 'SMALLINT',
+					sqlToken: 'SMALLINT',
+					description: '2-byte signed integer.',
+					affinity: 'integer',
+					supportsAutoincrement: true,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'SMALLINT has no size.' },
+				},
+				{
+					label: 'TINYINT',
+					sqlToken: 'TINYINT',
+					description: '1-byte unsigned integer (0–255).',
+					affinity: 'integer',
+					supportsAutoincrement: true,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'TINYINT has no size.' },
+				},
+				{
+					label: 'BIT',
+					sqlToken: 'BIT',
+					description: 'Boolean-style 0/1 flag.',
+					affinity: 'integer',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'BIT has no size.' },
+				},
+			],
+		},
+
+		{
+			groupLabel: 'Decimal / Float',
+			types: [
+				{
+					label: 'DECIMAL(p,s)',
+					sqlToken: 'DECIMAL',
+					description: 'Exact fixed-point number. Use size for precision, scale for decimal places.',
+					affinity: 'decimal',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'precision-scale', min: 1, max: 38, errorMsg: 'Precision 1–38, scale 0–precision.' },
+				},
+				{
+					label: 'NUMERIC(p,s)',
+					sqlToken: 'NUMERIC',
+					description: 'Alias for DECIMAL.',
+					affinity: 'decimal',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'precision-scale', min: 1, max: 38, errorMsg: 'Precision 1–38, scale 0–precision.' },
+				},
+				{
+					label: 'FLOAT',
+					sqlToken: 'FLOAT',
+					description: 'IEEE 754 floating point. Optionally specify mantissa bits (1–53).',
+					affinity: 'real',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'int', min: 1, max: 53, errorMsg: 'Allowed: 1–53.' },
+				},
+				{
+					label: 'REAL',
+					sqlToken: 'REAL',
+					description: '4-byte floating point (FLOAT(24)).',
+					affinity: 'real',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'REAL has no size.' },
+				},
+				{
+					label: 'MONEY',
+					sqlToken: 'MONEY',
+					description: '8-byte currency value (−922,337,203,685,477.5808 to 922,337,203,685,477.5807).',
+					affinity: 'decimal',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'MONEY has no size.' },
+				},
+			],
+		},
+
+		{
+			groupLabel: 'Text (Unicode)',
+			types: [
+				{
+					label: 'NVARCHAR(n)',
+					sqlToken: 'NVARCHAR',
+					description: 'Variable-length Unicode string. Use size for max chars, or leave blank for NVARCHAR(255).',
+					affinity: 'text',
+					supportsAutoincrement: false,
+					supportsCollation: true,
+					sizeRule: { kind: 'int-or-max', min: 1, max: 4000, errorMsg: 'Allowed: 1–4000 or MAX.' },
+				},
+				{
+					label: 'NCHAR(n)',
+					sqlToken: 'NCHAR',
+					description: 'Fixed-length Unicode string.',
+					affinity: 'text',
+					supportsAutoincrement: false,
+					supportsCollation: true,
+					sizeRule: { kind: 'int', min: 1, max: 4000, errorMsg: 'Allowed: 1–4000.' },
+				},
+				{
+					label: 'NTEXT',
+					sqlToken: 'NTEXT',
+					description: 'Deprecated max-length Unicode. Prefer NVARCHAR(MAX).',
+					affinity: 'text',
+					supportsAutoincrement: false,
+					supportsCollation: true,
+					sizeRule: { kind: 'none', errorMsg: 'NTEXT has no size. Use NVARCHAR(MAX).' },
+				},
+			],
+		},
+
+		{
+			groupLabel: 'Text (ANSI)',
+			types: [
+				{
+					label: 'VARCHAR(n)',
+					sqlToken: 'VARCHAR',
+					description: 'Variable-length ANSI string. Use size for max chars.',
+					affinity: 'text',
+					supportsAutoincrement: false,
+					supportsCollation: true,
+					sizeRule: { kind: 'int-or-max', min: 1, max: 8000, errorMsg: 'Allowed: 1–8000 or MAX.' },
+				},
+				{
+					label: 'CHAR(n)',
+					sqlToken: 'CHAR',
+					description: 'Fixed-length ANSI string.',
+					affinity: 'text',
+					supportsAutoincrement: false,
+					supportsCollation: true,
+					sizeRule: { kind: 'int', min: 1, max: 8000, errorMsg: 'Allowed: 1–8000.' },
+				},
+			],
+		},
+
+		{
+			groupLabel: 'Date / Time',
+			types: [
+				{
+					label: 'DATETIME2',
+					sqlToken: 'DATETIME2',
+					description: 'High-precision date+time (0001-01-01 to 9999-12-31). Preferred over DATETIME.',
+					affinity: 'datetime',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'time-precision', min: 0, max: 7, errorMsg: 'Allowed: 0–7.' },
+				},
+				{
+					label: 'DATE',
+					sqlToken: 'DATE',
+					description: 'Date only (0001-01-01 to 9999-12-31).',
+					affinity: 'datetime',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'DATE has no precision.' },
+				},
+				{
+					label: 'TIME',
+					sqlToken: 'TIME',
+					description: 'Time of day only.',
+					affinity: 'datetime',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'time-precision', min: 0, max: 7, errorMsg: 'Allowed: 0–7.' },
+				},
+				{
+					label: 'DATETIME',
+					sqlToken: 'DATETIME',
+					description: 'Legacy date+time. Use DATETIME2 for new tables.',
+					affinity: 'datetime',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'DATETIME has no precision. Use DATETIME2.' },
+				},
+				{
+					label: 'DATETIMEOFFSET',
+					sqlToken: 'DATETIMEOFFSET',
+					description: 'Date+time with timezone offset.',
+					affinity: 'datetime',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'time-precision', min: 0, max: 7, errorMsg: 'Allowed: 0–7.' },
+				},
+			],
+		},
+
+		{
+			groupLabel: 'Other',
+			types: [
+				{
+					label: 'UNIQUEIDENTIFIER',
+					sqlToken: 'UNIQUEIDENTIFIER',
+					description: 'GUID (128-bit). Use NEWID() as default for auto-generated GUIDs.',
+					affinity: 'guid',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'UNIQUEIDENTIFIER has no size.' },
+				},
+				{
+					label: 'VARBINARY(n)',
+					sqlToken: 'VARBINARY',
+					description: 'Variable-length binary data. Use size for max bytes.',
+					affinity: 'blob',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'int-or-max', min: 1, max: 8000, errorMsg: 'Allowed: 1–8000 or MAX.' },
+				},
+				{
+					label: 'BINARY(n)',
+					sqlToken: 'BINARY',
+					description: 'Fixed-length binary data.',
+					affinity: 'blob',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'int', min: 1, max: 8000, errorMsg: 'Allowed: 1–8000.' },
+				},
+				{
+					label: 'SMALLMONEY',
+					sqlToken: 'SMALLMONEY',
+					description: '4-byte currency value (−214,748.3648 to 214,748.3647).',
+					affinity: 'decimal',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'SMALLMONEY has no size.' },
+				},
+				{
+					label: 'TEXT',
+					sqlToken: 'TEXT',
+					description: 'Deprecated max-length ANSI string. Prefer VARCHAR(MAX).',
+					affinity: 'text',
+					supportsAutoincrement: false,
+					supportsCollation: true,
+					sizeRule: { kind: 'none', errorMsg: 'TEXT has no size. Use VARCHAR(MAX).' },
+				},
+				{
+					label: 'IMAGE',
+					sqlToken: 'IMAGE',
+					description: 'Deprecated variable-length binary. Prefer VARBINARY(MAX).',
+					affinity: 'blob',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'IMAGE has no size. Use VARBINARY(MAX).' },
+				},
+				{
+					label: 'GEOMETRY',
+					sqlToken: 'GEOMETRY',
+					description: 'Spatial planar geometry type.',
+					affinity: 'blob',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'GEOMETRY has no size.' },
+				},
+				{
+					label: 'GEOGRAPHY',
+					sqlToken: 'GEOGRAPHY',
+					description: 'Spatial geodetic (round-earth) type.',
+					affinity: 'blob',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'GEOGRAPHY has no size.' },
+				},
+				{
+					label: 'HIERARCHYID',
+					sqlToken: 'HIERARCHYID',
+					description: 'Hierarchical tree position type.',
+					affinity: 'blob',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'HIERARCHYID has no size.' },
+				},
+				{
+					label: 'XML',
+					sqlToken: 'XML',
+					description: 'XML data type.',
+					affinity: 'text',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'none', errorMsg: 'XML has no size.' },
+				},
+				{
+					label: 'VECTOR(n)',
+					sqlToken: 'VECTOR',
+					description: 'Vector data type (SQL Server 2025+). Specify dimension count as size.',
+					affinity: 'blob',
+					supportsAutoincrement: false,
+					supportsCollation: false,
+					sizeRule: { kind: 'int', min: 1, max: 1998, errorMsg: 'Allowed: 1–1998.' },
+				},
+			],
+		},
+	],
+
+	identifierQuoteOpen:  '[',
+	identifierQuoteClose: ']',
+};
+
+registerDriver(MSSQL_SPEC);

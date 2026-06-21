@@ -1,0 +1,29 @@
+[package]
+name = "sdk-integration"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# All other modules as dependencies
+storage-engine = { path = "../storage-engine" }
+transaction-durability = { path = "../transaction-durability" }
+memory-management = { path = "../memory-management" }
+monitoring-telemetry = { path = "../monitoring-telemetry" }
+security-authorization = { path = "../security-authorization" }
+schema-evolution = { path = "../schema-evolution" }
+discovery-networking = { path = "../discovery-networking" }
+cluster-replication = { path = "../cluster-replication" }
+query-engine = { path = "../query-engine" }
+index-search = { path = "../index-search" }
+backup-pitr = { path = "../backup-pitr" }

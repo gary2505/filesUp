@@ -1,0 +1,13 @@
+[
+  { "sqlToken": "INT",           "size": "",    "scale": "" },
+  { "sqlToken": "NVARCHAR",      "size": "50",  "scale": "" },
+  { "sqlToken": "NVARCHAR",      "size": "MAX", "scale": "" },
+  { "sqlToken": "TINYINT",       "size": "",    "scale": "" },
+  { "sqlToken": "BIT",           "size": "",    "scale": "" },
+  { "sqlToken": "NCHAR",         "size": "10",  "scale": "" },
+  { "sqlToken": "DATE",          "size": "",    "scale": "" },
+  { "sqlToken": "DATETIME2",     "size": "7",   "scale": "" },
+  { "sqlToken": "TIME",          "size": "7",   "scale": "" },
+  { "sqlToken": "MONEY",         "size": "",    "scale": "" },
+  { "sqlToken": "DECIMAL",       "size": "18",  "scale": "0" }
+]

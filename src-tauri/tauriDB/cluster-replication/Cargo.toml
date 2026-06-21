@@ -1,0 +1,29 @@
+[package]
+name = "cluster-replication"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# Consensus - TODO: Add back when implementing
+# async-raft = "0.6.1"
+
+# Serialization for replication - TODO: Add back when implementing
+# rkyv = { version = "0.7", features = ["validation"] }
+
+# CRDT
+crdts = "7.3"  # Conflict-free replicated data types
+
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# Dependencies on other modules
+storage-engine = { path = "../storage-engine" }
+discovery-networking = { path = "../discovery-networking" }

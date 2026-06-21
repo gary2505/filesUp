@@ -1,0 +1,13 @@
+id = "061"
+name = "Integration: Real Delete Engine - Folder Tree"
+runner = "test_integration_folder_tree"
+restart = "normal"
+
+[description]
+what = "Integration test: Use real delete_engine to delete folder with nested structure"
+how = "create nested folder (5 levels, 100 files) → call delete_engine → verify recursive deletion"
+expected = "Events: INTEGRATION_START, FOLDER_DELETED, INTEGRATION_COMPLETE. All nested content gone"
+
+[target]
+path = "W:\\Atest\\061-integration-tree"
+type = "dir"

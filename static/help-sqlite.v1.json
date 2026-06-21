@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "driver": "sqlite",
+  "header": {
+    "title": "SQLite Help & Quick Reference",
+    "subtitle": "Practical reference for working with SQLite databases in this app, and the operating guide for the built-in AI Support Agent.",
+    "footer": "Need help? Ask the AI Support Agent in the chat panel — it's tuned specifically for SQLite."
+  },
+  "sections": [
+    {
+      "id": "official",
+      "icon": "📘",
+      "title": "Official SQLite Resources",
+      "type": "links",
+      "show_url": true,
+      "items": [
+        { "label": "Full documentation",        "url": "https://www.sqlite.org/docs.html" },
+        { "label": "Complete keyword list",     "url": "https://www.sqlite.org/lang_keywords.html" },
+        { "label": "SQL syntax reference",      "url": "https://www.sqlite.org/lang.html" },
+        { "label": "Datatypes & type affinity", "url": "https://www.sqlite.org/datatype3.html" },
+        { "label": "STRICT tables",             "url": "https://www.sqlite.org/stricttables.html" },
+        { "label": "WITHOUT ROWID tables",      "url": "https://www.sqlite.org/withoutrowid.html" }
+      ]
+    },
+    {
+      "id": "ai-agent",
+      "icon": "🤖",
+      "title": "About the AI Support Agent",
+      "type": "prose",
+      "paragraphs": [
+        "This app includes an AI agent that answers SQLite questions. It follows strict rules to give consistent, reliable, SQLite-specific answers — not advice borrowed from SQL Server, MySQL, or PostgreSQL."
+      ],
+      "label": "The agent will:",
+      "bullets": [
+        "Classify your question as engine behavior, SQL syntax, schema design, or client UI behavior.",
+        "Answer directly with concise examples.",
+        "Simplify any SQL you share and explain what changed.",
+        "Recommend safe defaults if you ask about UI options."
+      ],
+      "note": "When something is specific to this app (not the SQLite engine), the agent will say so explicitly."
+    },
+    {
+      "id": "concepts",
+      "icon": "🧠",
+      "title": "Core SQLite Concepts (Quick Reference)",
+      "type": "concepts",
+      "items": [
+        {
+          "title": "Dynamic typing & column affinity",
+          "text": "SQLite stores values using dynamic typing. The column declaration affects affinity (a hint), not strict enforcement.",
+          "code": "CREATE TABLE demo (price NUMERIC(10,2));\nINSERT INTO demo VALUES ('hello');  -- ✅ accepted in normal tables",
+          "note": "Size/scale like `VARCHAR(50)` or `NUMERIC(10,2)` are not enforced — they only influence affinity.",
+          "link": { "label": "Type affinity docs", "url": "https://www.sqlite.org/datatype3.html" }
+        },
+        {
+          "title": "STRICT tables (opt-in strong typing)",
+          "text": "In a STRICT table, every column must declare a type. Only `INT, INTEGER, REAL, TEXT, BLOB, ANY` are allowed.",
+          "code": "CREATE TABLE demo (\n    id   INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n) STRICT;",
+          "link": { "label": "STRICT tables docs", "url": "https://www.sqlite.org/stricttables.html" }
+        },
+        {
+          "title": "INTEGER PRIMARY KEY & rowid",
+          "text": "`INTEGER PRIMARY KEY` becomes an alias for the internal rowid — fastest lookup, auto-incrementing on insert. You usually don't need `AUTOINCREMENT`.",
+          "link": { "label": "Rowid tables", "url": "https://www.sqlite.org/rowidtable.html" }
+        },
+        {
+          "title": "WITHOUT ROWID",
+          "text": "Use only as a targeted optimization for tables with non-integer or composite primary keys. Keep it off by default.",
+          "link": { "label": "WITHOUT ROWID docs", "url": "https://www.sqlite.org/withoutrowid.html" }
+        },
+        {
+          "title": "No TRUNCATE TABLE",
+          "text": "SQLite has no `TRUNCATE`. Use:",
+          "code": "DELETE FROM mytable;",
+          "note": "SQLite optimizes this internally (the \"truncate optimization\") when there's no `WHERE` clause."
+        },
+        {
+          "title": "Concurrency",
+          "text": "SQLite supports many readers but only one writer at a time.",
+          "link": { "label": "File locking & concurrency", "url": "https://www.sqlite.org/lockingv3.html" }
+        },
+        {
+          "title": "`main` vs `temp` schema",
+          "text": "`temp` is SQLite's temporary schema/database for objects that exist only for the current connection. Think of SQLite schemas like this: `main` = your real opened database file, `temp` = a temporary workspace for this connection only.",
+          "code": "CREATE TEMP TABLE session_results (\n    id INTEGER,\n    value TEXT\n);\n\n-- Created in: temp.session_results\n-- Not in:     main.session_results",
+          "bullets": [
+            "Use `temp` for temporary import staging.",
+            "Use it for query experiments and cleanup-safe scratch tables.",
+            "It is useful for intermediate report data or temporary transformed data.",
+            "Temp tables, and their temp indexes, triggers, and views, live in a separate temporary database associated with the current connection.",
+            "That temporary database is automatically deleted when the connection closes."
+          ]
+        },
+        {
+          "title": "Other essentials",
+          "bullets": [
+            "`NOT NULL, DEFAULT, CHECK, COLLATE` — column constraints",
+            "`CREATE TABLE IF NOT EXISTS` — safe creation",
+            "`ATTACH DATABASE` — link multiple DB files; query across main, temp, attached schemas",
+            "`BLOB` — raw binary data (images, files, etc.)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keywords",
+      "icon": "🔑",
+      "title": "Common SQLite Reserved Keywords",
+      "type": "keywords",
+      "intro": "These should be avoided as table or column names. If you must use them, wrap in double quotes (`\"order\"`).",
+      "block": "ABORT       ACTION      ADD         AFTER       ALL         ALTER\nAND         AS          ASC         ATTACH      AUTOINCREMENT\nBEFORE      BEGIN       BETWEEN     BY          CASCADE     CASE\nCAST        CHECK       COLLATE     COLUMN      COMMIT      CONFLICT\nCONSTRAINT  CREATE      CROSS       CURRENT     DATABASE    DEFAULT\nDELETE      DESC        DETACH      DISTINCT    DROP        EACH\nELSE        END         ESCAPE      EXCEPT      EXCLUSIVE   EXISTS\nEXPLAIN     FAIL        FOR         FOREIGN     FROM        FULL\nGROUP       HAVING      IF          IGNORE      IMMEDIATE   IN\nINDEX       INDEXED     INITIALLY   INNER       INSERT      INSTEAD\nINTERSECT   INTO        IS          ISNULL      JOIN        KEY\nLEFT        LIKE        LIMIT       MATCH       NATURAL     NO\nNOT         NOTNULL     NULL        OF          OFFSET      ON\nOR          ORDER       OUTER       PLAN        PRAGMA      PRIMARY\nQUERY       RAISE       REFERENCES  REGEXP      REINDEX     RELEASE\nRENAME      REPLACE     RESTRICT    RIGHT       ROLLBACK    ROW\nSAVEPOINT   SELECT      SET         TABLE       TEMP        TEMPORARY\nTHEN        TO          TRANSACTION TRIGGER     UNION       UNIQUE\nUPDATE      USING       VACUUM      VALUES      VIEW        VIRTUAL\nWHEN        WHERE       WITH        WITHOUT",
+      "link": { "label": "Full list with notes", "url": "https://www.sqlite.org/lang_keywords.html" }
+    },
+    {
+      "id": "identifier-rules",
+      "icon": "✅",
+      "title": "Identifier Rules (Best Practices)",
+      "type": "rules",
+      "bullets": [
+        "Start with a letter or underscore.",
+        "Use only letters, digits, and underscores.",
+        "Use `snake_case` — avoid spaces and hyphens.",
+        "Don't start names with `sqlite_` (reserved).",
+        "Avoid reserved keywords even though quoting works.",
+        "Keep names under 64 characters."
+      ],
+      "code": "-- ✅ Good\nCREATE TABLE user_roles (id INTEGER PRIMARY KEY, role_name TEXT);\n\n-- ❌ Avoid\nCREATE TABLE \"user-roles\" (\"1id\" INTEGER, \"order\" TEXT);"
+    },
+    {
+      "id": "ui-defaults",
+      "icon": "⚙️",
+      "title": "Recommended UI Defaults",
+      "type": "table",
+      "columns": ["Option", "Default", "When to change"],
+      "rows": [
+        ["WITHOUT ROWID", "Off", "Only for non-integer or composite primary keys"],
+        ["STRICT",        "Off", "Turn on if you want strong type enforcement"],
+        ["Schema",        "main", "Use `temp` or attached DB names if needed"],
+        ["Size/scale on types", "Hidden/ignored", "Show only if your workflow requires it"]
+      ]
+    },
+    {
+      "id": "tips",
+      "icon": "💡",
+      "title": "Quick Tips",
+      "type": "tips",
+      "items": [
+        "Use `SELECT` (uppercase) for keywords, `snake_case` for identifiers — improves readability.",
+        "Always alias tables in joins: `FROM users AS u LEFT JOIN roles AS r ON r.id = u.role_id`.",
+        "Prefer explicit column lists over `SELECT *` in production queries.",
+        "`BLOB` is binary data — not human-readable in most table viewers.",
+        "SQLite is a single-file database — back up by simply copying the `.db` file (when no writers are active)."
+      ]
+    },
+    {
+      "id": "learn-more",
+      "icon": "📚",
+      "title": "Learn More",
+      "type": "links",
+      "items": [
+        { "label": "SQLite Documentation Home",   "url": "https://www.sqlite.org/docs.html" },
+        { "label": "SQL As Understood By SQLite", "url": "https://www.sqlite.org/lang.html" },
+        { "label": "SQLite Keywords (Full List)", "url": "https://www.sqlite.org/lang_keywords.html" },
+        { "label": "Datatypes In SQLite",         "url": "https://www.sqlite.org/datatype3.html" },
+        { "label": "When To Use SQLite",          "url": "https://www.sqlite.org/whentouse.html" },
+        { "label": "SQLite FAQ",                  "url": "https://www.sqlite.org/faq.html" }
+      ]
+    },
+    {
+      "id": "community",
+      "icon": "🌐",
+      "title": "Popular Community Resources",
+      "type": "links_desc",
+      "items": [
+        { "label": "SQLite Tutorial",             "url": "https://www.sqlitetutorial.net/",                   "desc": "Beginner-friendly, well-organized lessons covering syntax, joins, functions, and schema design." },
+        { "label": "W3Schools SQL Reference",     "url": "https://www.w3schools.com/sql/",                    "desc": "Quick syntax lookup with interactive \"Try it Yourself\" examples (general SQL, mostly applicable to SQLite)." },
+        { "label": "Stack Overflow — SQLite tag", "url": "https://stackoverflow.com/questions/tagged/sqlite", "desc": "Largest Q&A archive for real-world SQLite issues, errors, and edge cases." }
+      ]
+    }
+  ]
+}

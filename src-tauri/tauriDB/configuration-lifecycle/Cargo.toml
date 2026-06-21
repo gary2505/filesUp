@@ -1,0 +1,20 @@
+[package]
+name = "configuration-lifecycle"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# Config file handling
+toml = "0.8"
+config = "0.14"
+
+uuid = { workspace = true }
+chrono = { workspace = true }

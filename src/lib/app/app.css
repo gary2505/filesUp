@@ -1,0 +1,425 @@
+@import 'tailwindcss/base';
+/*
+ * ====================================================================
+ * src/app.css - Base application styles
+ * ====================================================================
+ * USED BY: `main.ts` (import) and all Svelte components
+ * PURPOSE: Global CSS including Tailwind/DaisyUI tokens and fallback variables
+ * TRIGGER: Imported by `main.ts` at app bootstrap
+ * EVENT FLOW: Provides variables used by layout, components, and theme detection logic in `App.svelte`.
+ * ====================================================================
+ */
+
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Row tokens that work with all 13 DaisyUI themes - OKLCH format for v4 compatibility */
+:root,
+[data-theme] {
+	/* Font family from user settings */
+	--app-font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+	/* Row backgrounds */
+	--row-bg: oklch(var(--b1));
+	--row-hover-bg: oklch(var(--b2));
+	--row-selected-bg: color-mix(in oklab, oklch(var(--p)) 22%, oklch(var(--b1)) 78%);
+	--row-selected-hover-bg: color-mix(in oklab, oklch(var(--p)) 30%, oklch(var(--b1)) 70%);
+
+	/* Focus */
+	--row-focus-outline: oklch(var(--p));
+	--row-focus-bg: unset; /* keep normal bg when merely focused */
+	--row-focus-selected-bg: color-mix(in oklab, oklch(var(--p)) 35%, oklch(var(--b1)) 65%);
+
+	/* Borders & overlays */
+	--row-border: oklch(var(--bc) / 0.15);
+	--checkbox-bg: color-mix(in oklab, oklch(var(--b2)) 70%, transparent);
+	--checkbox-border: oklch(var(--bc) / 0.25);
+
+	/* Icons */
+	--icon-folder: oklch(var(--wa, 67% 0.19 88)); /* DaisyUI warning with OKLCH fallback */
+	--icon-drive: oklch(var(--wa, 67% 0.19 88));
+	--icon-file: oklch(var(--bc) / 0.6);
+}
+
+/* Fallback for browsers that don't support color-mix OR when DaisyUI variables fail */
+@supports not (background: color-mix(in oklab, red, blue)) {
+	:root,
+	[data-theme] {
+		--row-selected-bg: oklch(var(--p) / 0.22);
+		--row-selected-hover-bg: oklch(var(--p) / 0.3);
+		--row-focus-bg: unset;
+		--row-focus-selected-bg: oklch(var(--p) / 0.35);
+	}
+}
+
+/* Hardcoded fallback when DaisyUI fails completely */
+:root {
+	--fallback-row-bg: #ffffff;
+	--fallback-row-hover-bg: #f3f3f3;
+	--fallback-row-selected-bg: #cce8ff;
+	--fallback-row-selected-hover-bg: #b7d7f8;
+	--fallback-row-focus-outline: #3b82f6;
+	--fallback-row-focus-bg: #f0f7ff;
+	--fallback-row-focus-selected-bg: #e1f2ff;
+	--fallback-icon-folder: #f59e0b;
+	--fallback-icon-drive: #f59e0b;
+	--fallback-icon-file: #6b7280;
+}
+
+[data-theme='dark'] {
+	--fallback-row-bg: #1e1e1e;
+	--fallback-row-hover-bg: #2a2a2a;
+	--fallback-row-selected-bg: #094771;
+	--fallback-row-selected-hover-bg: #1c97ea;
+	--fallback-row-focus-outline: #60a5fa;
+	--fallback-row-focus-bg: #1e3a8a;
+	--fallback-row-focus-selected-bg: #1e40af;
+}
+
+/* Light theme overrides - blue selection background */
+[data-theme='light'] {
+	--row-selected-bg: #bfdbfe; /* blue-200 */
+	--row-selected-hover-bg: #93c5fd; /* blue-300 for hover */
+	--row-focus-selected-bg: #60a5fa; /* blue-400 for focus+selected */
+	--fallback-row-selected-bg: #bfdbfe;
+}
+
+@media (prefers-color-scheme: light) {
+	:root {
+		--row-selected-bg: #bfdbfe; /* blue-200 */
+		--row-selected-hover-bg: #93c5fd; /* blue-300 for hover */
+		--row-focus-selected-bg: #60a5fa; /* blue-400 for focus+selected */
+	}
+}
+
+/* Draw toolbar tooltips: theme-aware bg + smaller font */
+/* Scope to .draw-toolbar-panel to avoid affecting other tooltips */
+.draw-toolbar-panel .tooltip::before {
+	background-color: var(--tooltip-color);
+	color: var(--tooltip-text-color);
+	font-size: 12px;
+	line-height: 1.4;
+	padding: 5px 10px;
+	border-radius: 5px;
+	max-width: 220px;
+	white-space: normal;
+	word-break: break-word;
+	text-align: left;
+	box-shadow: 0 1px 4px oklch(var(--bc) / 0.15);
+}
+.draw-toolbar-panel .tooltip::after {
+	border-color: var(--tooltip-color) transparent transparent transparent;
+}
+/* Ensure hovered tooltip pseudo-elements always float above all sibling elements in the panel */
+.draw-toolbar-panel .tooltip:hover::before,
+.draw-toolbar-panel .tooltip:hover::after {
+	z-index: 50;
+}
+
+/* Hide scrollbars globally */
+.scrollbar-none {
+	-ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+@supports (scrollbar-width: none) {
+	.scrollbar-none {
+		scrollbar-width: none; /* Firefox */
+	}
+}
+.scrollbar-none::-webkit-scrollbar {
+	display: none; /* Safari and Chrome */
+}
+
+/* Hide scrollbars for the whole window */
+html,
+body {
+	-ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+@supports (scrollbar-width: none) {
+	html,
+	body {
+		scrollbar-width: none; /* Firefox */
+	}
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+	display: none; /* Safari and Chrome */
+}
+
+/* Apply global font family from user settings */
+body {
+	font-family: var(--app-font-family);
+}
+
+/* Prevent text selection on navigation elements to avoid Ctrl+A selecting header text */
+.tab-bar,
+.nav-bar,
+[class*='navbar'],
+[class*='TabBar'],
+[class*='NavBar'] {
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+/* Allow text selection on input elements within navigation */
+.tab-bar input,
+.nav-bar input,
+[class*='navbar'] input,
+[class*='TabBar'] input,
+[class*='NavBar'] input {
+	-webkit-user-select: text;
+	-moz-user-select: text;
+	-ms-user-select: text;
+	user-select: text;
+}
+
+/* Focus Indicator Styles - Using Row Tokens */
+@layer components {
+	.focus-indicator {
+		@apply relative rounded-sm transition-all duration-150;
+		@apply outline-none; /* Remove default focus outline */
+		/* Row token base background - adapts to all themes */
+		background-color: var(--row-bg);
+	}
+
+	.focus-indicator:hover:not(.disabled):not(.toggle) {
+		/* Row token hover background - adapts to all themes */
+		background-color: var(--row-hover-bg);
+	}
+
+	.focus-indicator.selected:not(.disabled) {
+		/* Row token selected background - adapts to all themes */
+		background-color: var(--row-selected-bg);
+		color: inherit;
+		border-left: none;
+	}
+
+	.focus-indicator.active:not(.disabled) {
+		/* Row token focus outline - adapts to all themes */
+		outline: 1px solid var(--row-focus-outline);
+		outline-offset: 1px;
+		background-color: var(--row-focus-bg);
+	}
+
+	.focus-indicator.active.selected:not(.disabled) {
+		/* Row token selected focus background - adapts to all themes */
+		background-color: var(--row-focus-selected-bg);
+		outline: 1px solid var(--row-focus-outline);
+		outline-offset: 1px;
+		color: inherit;
+		border-left: none;
+	}
+
+	.focus-indicator.focused:not(.active):not(.disabled) {
+		background-color: var(--row-focus-bg);
+	}
+
+	.focus-indicator.focused.selected:not(.active):not(.disabled) {
+		background-color: var(--row-focus-selected-bg);
+		color: inherit;
+		border-left: none;
+	}
+
+	.focus-indicator.disabled {
+		@apply opacity-50 cursor-not-allowed;
+		@apply bg-transparent text-base-content/60;
+	}
+
+	.focus-indicator:focus-visible {
+		@apply ring-1 ring-primary ring-offset-1;
+	}
+
+	.focus-indicator[role='treeitem'] {
+		@apply px-2 py-1;
+	}
+
+	.focus-indicator[role='row'] {
+		@apply px-0 py-0;
+	}
+
+	.focus-indicator[role='button'] {
+		@apply px-3 py-1.5 rounded-md;
+	}
+
+	/* High contrast mode adaptations */
+	@media (prefers-contrast: high) {
+		.focus-indicator.active:not(.disabled) {
+			@apply ring-2 ring-current ring-offset-2;
+			@apply bg-accent text-accent-content;
+		}
+
+		.focus-indicator.selected:not(.disabled) {
+			@apply bg-secondary text-secondary-content;
+			@apply border-l-4 border-current;
+		}
+	}
+
+	/* Reduced motion support */
+	@media (prefers-reduced-motion: reduce) {
+		.focus-indicator {
+			@apply transition-none;
+		}
+	}
+
+	/* List item specific styling */
+	.focus-indicator[role='option'],
+	.focus-indicator[role='treeitem'] {
+		@apply px-2 py-1;
+	}
+
+	/* Keyboard navigation visual indicator for animated focus rectangle */
+	@media (prefers-reduced-motion: no-preference) {
+		.focus-indicator.active:not(.disabled)::before {
+			content: '';
+			@apply absolute inset-0 pointer-events-none;
+			@apply border border-dashed border-primary/40;
+			@apply rounded-sm;
+			animation: dash 1s linear infinite;
+		}
+	}
+
+	/* Demo panel styles */
+	.demo-panel {
+		@apply flex flex-col h-full;
+	}
+
+	.panel-header {
+		@apply flex items-center justify-between p-2 bg-base-300 rounded-t-lg border-b border-base-content/10;
+	}
+
+	.panel-content {
+		@apply flex-1 bg-base-100 rounded-b-lg overflow-hidden;
+	}
+
+	/* Shared tab visuals for main tabs + drawing inspector tabs */
+	.fu-tab-btn {
+		@apply rounded-t-lg border border-base-content/20 text-sm font-medium transition-all duration-150 px-4 py-2;
+	}
+
+	.fu-tab-btn-active {
+		@apply bg-primary text-primary-content border-primary;
+	}
+
+	.fu-tab-btn-inactive {
+		@apply bg-base-100 text-base-content;
+	}
+
+	.fu-tab-btn-inactive:hover {
+		@apply bg-base-200;
+	}
+
+	/* Shared neutral list-row states for drawing structure/layers panels */
+	.fu-list-row-selected {
+		@apply bg-base-200 font-semibold text-base-content;
+	}
+
+	.fu-list-row-hover:hover {
+		background-color: oklch(var(--b3) / 0.8);
+	}
+
+	.fu-list-row-focus:focus-within {
+		@apply bg-base-300;
+	}
+}
+
+/* Override native select artefacts across browsers (FilesUP settings UI) */
+:global(select.select) {
+	-webkit-appearance: none;
+	-moz-appearance: none;
+	appearance: none;
+	background-image: none !important;
+	color-scheme: light dark;
+}
+
+:global(select.select::-ms-expand) {
+	display: none;
+}
+
+:global(select.select::-ms-value) {
+	background: transparent;
+}
+
+:global(select.select:focus) {
+	outline: none;
+	box-shadow: none !important;
+	background-image: none !important;
+}
+
+@supports (color: oklch(50% 0 0)) {
+	:global(select.select) {
+		background-color: oklch(var(--b1)) !important;
+		color: oklch(var(--bc)) !important;
+	}
+
+	:global(select.select option) {
+		background-color: oklch(var(--b1)) !important;
+		color: oklch(var(--bc)) !important;
+	}
+}
+
+@supports not (color: oklch(50% 0 0)) {
+	:global(select.select),
+	:global(select.select option) {
+		background-color: hsl(var(--b1)) !important;
+		color: hsl(var(--bc)) !important;
+	}
+}
+
+/* --- Noise shield for native selects inside blurred/transparent modals --- */
+.noise-shield {
+	isolation: isolate;
+	contain: paint;
+	background-clip: padding-box;
+	will-change: transform;
+	transform: translateZ(0);
+	background-color: hsl(var(--b1));
+	color: hsl(var(--bc));
+	border-radius: 0.5rem;
+}
+
+.noise-shield select.select {
+	filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+	mix-blend-mode: normal !important;
+	background-image: none !important;
+}
+
+@supports (color: oklch(50% 0 0)) {
+	.noise-shield {
+		background-color: oklch(var(--b1));
+		color: oklch(var(--bc));
+	}
+}
+
+:global(.modal-box) {
+	filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+	background-image: none !important;
+}
+
+@supports (color: oklch(50% 0 0)) {
+	:global(.modal-box) {
+		background-color: oklch(var(--b1)) !important;
+		color: oklch(var(--bc)) !important;
+	}
+}
+
+@supports not (color: oklch(50% 0 0)) {
+	:global(.modal-box) {
+		background-color: hsl(var(--b1)) !important;
+		color: hsl(var(--bc)) !important;
+	}
+}
+
+:global(.modal) {
+	mix-blend-mode: normal;
+}
+
+/* Fix toggle switch hover blocking - prevent label background from covering toggle */
+:global(.label:has(input.toggle):hover),
+:global(.label:has(input.toggle)) {
+	background: none !important;
+}

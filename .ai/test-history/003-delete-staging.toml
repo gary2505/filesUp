@@ -1,0 +1,13 @@
+id = "DeleteSystem.Test2"
+name = "Staging Delete (isSmartDeleting=true)"
+runner = "test_staging_delete"
+restart = "normal"
+
+[description]
+what = "Verifies files are correctly moved to staging folder"
+how = "Create test folder with files, call staging delete, verify STAGED_OK event"
+expected = "llog.md contains SETUP_OK, STAGED_OK, VERIFY_OK events; files in staging folder"
+
+[target]
+path = "W:\\Atest\\test-staging-delete-2"
+type = "dir"

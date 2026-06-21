@@ -1,0 +1,29 @@
+[package]
+name = "query-engine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# Query parsing
+sqlparser = "0.45"  # SQL parser
+
+# JSON path
+jsonpath-rust = "0.3"
+
+# Vector search (placeholder)
+# hnsw = "0.1"  # Approximate nearest neighbor
+
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# Dependencies on other modules
+storage-engine = { path = "../storage-engine" }
+cluster-replication = { path = "../cluster-replication" }

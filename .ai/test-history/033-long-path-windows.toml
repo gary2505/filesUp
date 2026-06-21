@@ -1,0 +1,13 @@
+id = "033"
+name = "Handle Windows Long Paths (\\\\?\\)"
+runner = "test_long_path"
+restart = "normal"
+
+[description]
+what = "Verify handling of paths exceeding 260 character limit using \\\\?\\ prefix"
+how = "create deeply nested path >260 chars → use \\\\?\\ prefix → verify deletion succeeds"
+expected = "Events: LONG_PATH_DETECTED, LONG_PATH_OK. Extended path handled correctly"
+
+[target]
+path = "W:\\Atest\\033-longpath"
+type = "dir"

@@ -1,0 +1,176 @@
+<!-- (Svelte)
+====================================================================
+FILE: src/lib/folderTree/tree-view.svelte
+LINES: ~162
+USED BY: Not currently imported (dead code or internal only) | NOT USED (legacy)
+PURPOSE: Generic tree view wrapper that mounts TreeNodeView with clipboard conflict resolution and paste flow handling for file operations.
+TRIGGER: Can be imported and mounted by parent panels; currently appears to be superseded by panel-specific implementations.
+EVENT FLOW: UI (clipboard/toggle) → TreeNodeView events → onClipboard/handleToggle → pasteFlow → ConflictDialog or finalizePaste
+FUNCTIONS: flattenVisible, handleToggle, handleNewClipboard, onClipboard, onKeydown, doPaste, doUndo
+CRITICAL:
+- Clipboard conflict dialog blocks paste operations until user resolves conflicts.
+- No current imports found; this may be legacy code superseded by MyPCPanel and other panel implementations.
+- Ctrl+Z is hardcoded in onKeydown; integration with global undo state unclear.
+====================================================================
+-->
+<script lang="ts">
+	import { createEventDispatcher } from 'svelte';
+	import TreeNodeView from '$lib/folderTree/parts/TreeNodeView.svelte';
+	import ConflictDialog from '$lib/folderTree/dialogs/ConflictDialog.svelte';
+	import { createSelection } from '$lib/P2/store/selection.store';
+	import {
+		handleClipboardEvent,
+		pasteFlow,
+		finalizePaste,
+		undoLast
+	} from '$lib/folderTree/controls/clipboard-conflict';
+	import type { TreeNode } from '$lib/shared/core-types';
+
+	export let roots: TreeNode[] = [];
+	export let currentFolderPath = ''; // set this to the active folder (e.g., from navigation)
+
+	const selection = createSelection();
+	const dispatch = createEventDispatcher();
+
+	function flattenVisible(nodes: TreeNode[]): Set<string> {
+		const out = new Set<string>();
+		const walk = (n: TreeNode) => {
+			out.add(n.item.path);
+			if (n.expanded && n.children) {
+				for (const c of n.children) walk(c);
+			}
+		};
+		for (const r of nodes) walk(r);
+		return out;
+	}
+	$: visibleKeys = flattenVisible(roots);
+
+	function handleToggle(e: CustomEvent<{ node: TreeNode; expanded: boolean }>) {
+		dispatch('toggle', e.detail); // ✅ Parent is source of truth
+	}
+
+	// ✅ NEW: Adapter for new TreeNodeView clipboard event
+	function handleNewClipboard(event: CustomEvent<{ action: string; node: TreeNode }>) {
+		const { action } = event.detail;
+		// Convert to old event format
+		const adaptedEvent = new CustomEvent('clipboard', {
+			detail: { action: action as 'copy' | 'cut' | 'paste', keys: [] }
+		}) as CustomEvent<{ action: 'copy' | 'cut' | 'paste'; keys?: string[]; target?: TreeNode }>;
+		onClipboard(adaptedEvent);
+	}
+
+	let conflictDialog: ConflictDialog;
+	async function onClipboard(
+		e: CustomEvent<{ action: 'copy' | 'cut' | 'paste'; keys?: string[]; target?: TreeNode }>
+	) {
+		if (e.detail.action === 'paste') {
+			const flow = await pasteFlow(currentFolderPath);
+			if (!flow || !flow.conflicts) return;
+
+			if (flow.conflicts.some((c: any) => c.exists)) {
+				// Open conflict resolution dialog
+				conflictDialog.open = true;
+				conflictDialog.conflicts = flow.conflicts;
+
+				// Wait for user decision
+				const decisions = await new Promise<any>((resolve, reject) => {
+					function onResolve(ev: CustomEvent) {
+						resolve(ev.detail.decisions);
+						cleanup();
+					}
+					function onCancel() {
+						reject('cancelled');
+						cleanup();
+					}
+					function cleanup() {
+						conflictDialog.removeEventListener('resolve', onResolve as any);
+						conflictDialog.removeEventListener('cancel', onCancel as any);
+					}
+
+					conflictDialog.addEventListener('resolve', onResolve as any);
+					conflictDialog.addEventListener('cancel', onCancel as any);
+				}).catch(() => null);
+
+				if (!decisions) return;
+
+				const res = await finalizePaste(
+					flow.op === 'copy' ? 'copy' : 'move',
+					currentFolderPath,
+					decisions
+				);
+				dispatch('pasteResult', res);
+			} else {
+				// No conflicts, proceed with default decisions
+				const res = await finalizePaste(
+					flow.op === 'copy' ? 'copy' : 'move',
+					currentFolderPath,
+					flow.defaultDecisions
+				);
+				dispatch('pasteResult', res);
+			}
+		} else {
+			handleClipboardEvent(
+				{
+					op: e.detail.action,
+					items: e.detail.keys,
+					target: e.detail.target
+				},
+				currentFolderPath
+			);
+		}
+	}
+
+	function onKeydown(e: KeyboardEvent) {
+		const mod = e.ctrlKey || e.metaKey;
+		if (mod && e.key.toLowerCase() === 'z') {
+			e.preventDefault();
+			undoLast().then((r) => dispatch('undoResult', r));
+		}
+	}
+
+	// Optional: expose enhanced methods to parent components
+	export async function doPaste() {
+		const syntheticEvent = new CustomEvent('clipboard', {
+			detail: { action: 'paste' }
+		});
+		await onClipboard(syntheticEvent as any);
+	}
+
+	export async function doUndo() {
+		const result = await undoLast();
+		dispatch('undoResult', result);
+		return result;
+	}
+
+	// Pass through event handlers
+	const pass = (name: string) => (e: CustomEvent<any>) => dispatch(name, e.detail);
+</script>
+
+<div role="tree" tabindex="0" class="outline-none select-none" on:keydown={onKeydown}>
+	<ConflictDialog bind:this={conflictDialog} />
+
+	{#each roots as node (node.uid)}
+		<TreeNodeView
+			nodes={[node]}
+			level={1}
+			{selection}
+			on:toggle={handleToggle}
+			on:selectNode={pass('select')}
+			on:clipboard={handleNewClipboard}
+			on:selectionChange={(e: CustomEvent) => dispatch('selectionChange', e.detail)}
+		/>
+		on:contextMenu={pass('contextMenu')}
+		on:createFolder={pass('createFolder')}
+		on:deleteItem={pass('deleteItem')}
+		on:copyItem={pass('copyItem')}
+		on:pasteItem={pass('pasteItem')}
+		on:rename={pass('rename')}
+		/>
+	{/each}
+</div>
+
+<style>
+	div {
+		min-height: 100%;
+	}
+</style>

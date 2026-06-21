@@ -1,0 +1,56 @@
+In the folder tree each row/item can have three independent UI states:
+-Hovered item (mouse only)
+-Keyboard focus / active item (current row)
+-Selected item(s) (what the user chose)
+**********************************************************
+-Hovered item (mouse only)
+Trigger: mouse moves over a row
+Visual: subtle hover background
+Purpose: “this is under my mouse”
+Must NOT change selection
+Must NOT be used for destructive actions
+-Keyboard focus / active item (caret / current row)
+Trigger: ArrowUp/ArrowDown moves the “active” row
+Visual: focus ring / stronger highlight (often distinct from selection)
+Purpose: “this is where keyboard actions apply”
+This is the thing that moves with key navigation
+-Selected item(s) (what the user chose)
+Trigger: click, Ctrl/Cmd+click, Shift+click, etc.
+Visual: selection background (usually strongest)
+Purpose: “these are the items selected for operations”
+Key point: hover is temporary and should never decide what gets deleted.
+----------------
+In the folder tree each row/item can have three independent UI states:
+-Hovered item (mouse only, mouse moves over a row)
+-Active item (Keyboard focus / current row)
+-Selected item(s) (what the user chose - checked/ selected checkbox)
+
+goal to have one rules:
+1. Hovered item must be oklch(var(--b3)
+2. Active item must have  bg =  oklch(var(--b3) and  border color  oklch(var(--b4)
+3. Selected and active item  have bg= blue and  blue  border  the same color as  selected panel (now it have diff  blue color)
+4. Selected and not active item  have no border with bg = blue (as is). no change
+5. Hover selected item have  bg= blue (more blue-dark that just selected)
+
+*********************
+ * panelVisibility.store.ts
+ * Controls visibility of Sidebar and P1 (MyPC) panels
+ * Used by: files-nav-bar.svelte (toggle button), Tab1Layout.svelte (conditional rendering)
+ *
+ * Toggle cycle:
+ * State 0: Both visible (app default)
+ * State 1: Sidebar hidden, P1 visible
+ * State 2: Both hidden
+ * State 3: Both visible (user explicitly restored after auto-hide)
+ *
+ * Cycle: 0|3 → 1 → 2 → 1 → 0
+ Test:
+
+Open app with P0+P1 visible → open image preview → close X → P0+P1 must reappear ✅
+Open preview → manually hide P0+P1 → close X → P0+P1 must stay hidden ✅
+Open preview → close X → open again → close X → P0+P1 must reappear ✅
+
+Done. The split is now reactive on $p3Mode:
+
+Preview mode ($p3Mode === 'preview'): P2 = 0 0 30%, P3 = 0 0 70%
+Browse mode (default): P2 = 1 1 0%, P3 = 1 1 0% (equal 50/50)

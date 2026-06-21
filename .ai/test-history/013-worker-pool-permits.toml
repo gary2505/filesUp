@@ -1,0 +1,13 @@
+id = "WorkerPool.PermitAcquire"
+name = "Worker Permits Acquired and Released"
+runner = "test_worker_pool_permits"
+restart = "normal"
+
+[description]
+what = "Verify permit system controls concurrent deletions"
+how = "Create 10 files → delete with max_workers=2 → verify controlled concurrency"
+expected = "Files deleted successfully, permits managed correctly"
+
+[target]
+path = "W:\\Atest\\013-permits"
+type = "dir"

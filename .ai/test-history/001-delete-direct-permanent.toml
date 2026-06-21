@@ -1,0 +1,13 @@
+id = "DeleteSystem.Test1"
+name = "Direct Permanent Delete (Single-threaded Win32)"
+runner = "test_direct_permanent_delete"
+restart = "normal"
+
+[description]
+what = "Verifies single-threaded Win32 delete works correctly for permanent deletion"
+how = "Create test folder, call direct delete (isSmartDeleting=false), verify DIRECT_DELETE_OK event"
+expected = "llog.md contains SETUP_OK, DIRECT_DELETE_OK, VERIFY_RESULT events; no WORKER_POOL events"
+
+[target]
+path = "W:\\Atest\\test-direct-delete-1"
+type = "dir"

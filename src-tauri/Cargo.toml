@@ -1,0 +1,82 @@
+[package]
+name = "app"
+version = "1.0.0"
+description = "A simple desktop application template combining Tauri 2 with Svelte 5 + DaisyUI with a basic ci/cd implemented."
+authors = ["Alysonhower Veras Vieira"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77.2"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+sysinfo = "0.29"
+log = "0.4"
+tauri = { version = "2.10", features = ["protocol-asset"] }
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5.0"
+walkdir = "2"
+uuid = { version = "1.0", features = ["v4"] }
+tokio = { version = "1.0", features = ["fs", "io-util", "time", "sync", "macros", "rt", "rt-multi-thread", "process", "net"] }
+tokio-util = { version = "0.7", features = ["compat"] }
+futures = "0.3"
+mime_guess = "2"
+anyhow = "1"
+once_cell = "1"
+dashmap = "5.5"
+tempfile = "3"
+# Context Menu: Multi-OS file operations (GPT5)
+zip = { version = "0.6", default-features = false, features = ["deflate"] }
+trash = "3"
+which = "6"
+lazy_static = "1.4"
+# Clipboard operations (GPT5)
+parking_lot = "0.12"
+threadpool = "1.8" # 🔥 Day 9: Dedicated thread pool for CPU-intensive tasks
+natord = "1.0" # 🔥 Natural sort (1, 2, 10 not 1, 10, 2)
+rayon = "1.10" # ⚡ PERF: Parallel iterators for folder scan
+blake3 = "1" # 🔍 Compare: File hashing for deep comparison
+globset = "0.4" # 🔍 Compare: Include/exclude pattern matching
+# Image processing (rotate, flip, straighten)
+imageproc = { version = "0.25", default-features = false }
+# PDF export
+printpdf = "0.8"
+# Thumbnail generation dependencies
+image = { version = "0.25", default-features = false, features = [
+  "png", "jpeg", "gif", "webp", "bmp", "ico", "tiff", "pnm", "tga", "dds", "hdr"
+] }
+base64 = "0.22"
+sha2 = "0.10"
+bincode = "1.3"
+hex = "0.4"
+lru = "0.12" # 🔍 SEARCH: "p2-backend-lru" - per-path directory entry LRU cache (BACKEND_PAGE_CACHE_MAX=8192)
+thiserror = "1"
+rfd = "0.14"
+# 🔥 PRODUCTION UPGRADE: File system watcher
+notify = "6.1"
+toml = "0.9.11"
+# 🗄️ DB1Hub: Real database connectivity + AI provider + credential storage
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "any", "postgres", "mysql", "sqlite", "json"] }
+db1hub_sqlite = { package = "sqlite", path = "sqlite" }
+# 🗄️ DB1Hub: MSSQL (SQL Server) driver via tiberius + tokio TLS
+tiberius = { version = "0.12", default-features = false, features = ["rustls", "sql-browser-tokio", "winauth"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+keyring = "2"
+url = "2"
+lopdf = "0.36.0"
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["fileapi", "winbase", "shellapi", "winuser", "wingdi", "winsvc", "winnt"] }
+winreg = "0.52"  # 🛡️ Registry monitoring (SysWatch)
+# 🔥 Day 6-7: Windows thumbnail cache integration (Simplified approach)
+# We'll use direct file system access to Windows thumbnail cache instead of COM APIs
+# 🔥 Phase 4: Windows Shell32 API for native icon extraction

@@ -1,0 +1,13 @@
+id = "059"
+name = "Integration: Real Delete Engine - Single File"
+runner = "test_integration_single_file"
+restart = "normal"
+
+[description]
+what = "Integration test: Use real delete_engine to delete single file to trash"
+how = "create test file → call actual delete_engine::delete_to_trash() → verify result"
+expected = "Events: INTEGRATION_START, DELETE_ENGINE_CALL, FILE_DELETED, INTEGRATION_COMPLETE"
+
+[target]
+path = "W:\\Atest\\059-integration-single"
+type = "dir"

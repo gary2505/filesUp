@@ -1,0 +1,13 @@
+id = "065"
+name = "Integration: Real Delete Engine - Metadata Validation"
+runner = "test_integration_metadata"
+restart = "normal"
+
+[description]
+what = "Integration test: Metadata creation and validation during real deletion"
+how = "delete 20 files with delete_engine → verify metadata.json created/valid → verify cleanup"
+expected = "Events: INTEGRATION_START, METADATA_CREATED, METADATA_VALID, INTEGRATION_COMPLETE"
+
+[target]
+path = "W:\\Atest\\065-integration-metadata"
+type = "dir"

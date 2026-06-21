@@ -1,0 +1,13 @@
+id = "041"
+name = "Performance: Delete 5000 Files Timing Benchmark"
+runner = "test_perf_5k_timing"
+restart = "normal"
+
+[description]
+what = "Benchmark deletion performance with 5000 files, measure timing"
+how = "create 5000 files → delete all → log timing data for performance analysis"
+expected = "Events: PERF_START, PERF_TIMING, PERF_COMPLETE. Completes within expected time window"
+
+[target]
+path = "W:\\Atest\\041-perf-5k"
+type = "dir"

@@ -1,0 +1,13 @@
+id = "039"
+name = "Stress Test: 1GB Large File"
+runner = "test_stress_large_file"
+restart = "normal"
+
+[description]
+what = "Verify handling of single large file (1GB)"
+how = "create 1GB file → delete → verify completion and performance"
+expected = "Events: STRESS_START, LARGE_FILE_DETECTED, STRESS_COMPLETE. File deleted efficiently"
+
+[target]
+path = "W:\\Atest\\039-stress-large"
+type = "dir"

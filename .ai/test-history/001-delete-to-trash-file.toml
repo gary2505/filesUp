@@ -1,0 +1,13 @@
+id = "DeleteEngine.TrashFile"
+name = "Delete Single File to Recycle Bin"
+runner = "delete_to_trash_single_file"
+restart = "normal"
+
+[description]
+what = "Single file deleted to Windows Recycle Bin"
+how = "create test file → call delete_stage_and_purge(is_permanently=false) → verify BIN_OK"
+expected = "Events: TRY_BIN, BIN_OK. File moved to Recycle Bin, metadata cleaned up"
+
+[target]
+path = "W:\\Atest\\001-file.txt"
+type = "file"

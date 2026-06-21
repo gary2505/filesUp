@@ -1,0 +1,8 @@
+id = "077"
+name = "JS Error Path: Corrupted Folder (catch block)"
+runner = "test_js_error_corrupted_folder"
+priority = 11
+tags = ["error", "js", "corrupted", "catch", "p11"]
+
+[target]
+path = "V:\\filesUp\\.ai\\test-arena\\js-err"

@@ -1,0 +1,13 @@
+id = "045"
+name = "Recovery: Resume After Cancellation"
+runner = "test_recovery_cancel"
+restart = "normal"
+
+[description]
+what = "Test recovery and state preservation after cancel operation"
+how = "delete 100 files → cancel mid-operation → verify state → resume → complete"
+expected = "Events: CANCEL_DETECTED, STATE_PRESERVED, RESUME_OPERATION, RECOVERY_COMPLETE"
+
+[target]
+path = "W:\\Atest\\045-recovery-cancel"
+type = "dir"

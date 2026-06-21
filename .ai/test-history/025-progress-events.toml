@@ -1,0 +1,13 @@
+id = "025"
+name = "Progress Events Emitted Every 200ms"
+runner = "test_progress_events"
+restart = "normal"
+
+[description]
+what = "Verify progress events emitted during deletion every 200ms"
+how = "create 30 test files → delete with progress tracking → verify PROGRESS_START, PROGRESS_UPDATE, PROGRESS_COMPLETE events"
+expected = "Events: PROGRESS_START, PROGRESS_UPDATE (multiple), PROGRESS_COMPLETE. All files deleted successfully"
+
+[target]
+path = "W:\\Atest\\025-progress"
+type = "dir"

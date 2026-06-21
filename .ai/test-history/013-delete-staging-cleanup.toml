@@ -1,0 +1,13 @@
+id = "DeleteSystem.Test7"
+name = "Staging Cleanup after Permanent Delete"
+runner = "test_staging_cleanup"
+restart = "normal"
+
+[description]
+what = "Verifies staging folder is cleaned up after permanent purge"
+how = "Stage file, then permanently delete from staging, verify STAGING_CLEANUP_OK event"
+expected = "llog.md contains STAGE_DELETE, STAGING_PURGE, STAGING_CLEANUP_OK events"
+
+[target]
+path = "W:\\Atest\\test-cleanup-7"
+type = "dir"

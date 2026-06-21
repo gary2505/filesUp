@@ -1,0 +1,13 @@
+id = "DeleteEngine.StagingCleanup"
+name = "Staging Folder Cleaned After Successful Delete"
+runner = "verify_staging_cleanup"
+restart = "normal"
+
+[description]
+what = "Staging folder and metadata removed after successful Recycle Bin delete"
+how = "delete file to trash → verify .filesUp-tmp/del/<item>.meta deleted"
+expected = "No .meta file remains, tomb cleaned up"
+
+[target]
+path = "W:\\Atest\\011-cleanup.txt"
+type = "file"

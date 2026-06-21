@@ -1,0 +1,8 @@
+id = "070"
+name = "Error Path: Clipboard Empty"
+runner = "test_error_clipboard_empty"
+priority = 11
+tags = ["error", "clipboard", "p11"]
+
+[target]
+path = "V:\\filesUp\\.ai\\test-arena\\err-clipboard"

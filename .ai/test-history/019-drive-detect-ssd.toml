@@ -1,0 +1,13 @@
+id = "AdaptiveLimiter.DetectSSD"
+name = "Detect SSD Drive and Set Worker Count"
+runner = "test_drive_detect_ssd"
+restart = "normal"
+
+[description]
+what = "Detect W:\\ as SSD, calculate optimal workers (4-16 range)"
+how = "Call detect_drive_type(W:\\) → verify returns DriveType::SSD → check optimal_workers()"
+expected = "SSD detected, workers calculated based on CPU cores"
+
+[target]
+path = "W:\\"
+type = "dir"

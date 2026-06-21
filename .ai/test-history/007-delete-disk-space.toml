@@ -1,0 +1,13 @@
+id = "DeleteSystem.Test4"
+name = "Signed Delta Disk Space Logging"
+runner = "test_disk_space_logging"
+restart = "normal"
+
+[description]
+what = "Verifies disk space shows correct negative delta during ReFS consolidation"
+how = "Create 10MB test folder, delete it, verify DISK_SPACE_DELTA event shows negative value"
+expected = "llog.md contains DISK_SPACE_DELTA event with -0.28 GB (or similar negative value)"
+
+[target]
+path = "W:\\Atest\\test-disk-space-4"
+type = "dir"

@@ -1,0 +1,13 @@
+id = "DeleteSystem.Test6"
+name = "Cross-platform Delete Fallback"
+runner = "test_cross_platform_delete"
+restart = "normal"
+
+[description]
+what = "Verifies non-Windows paths use delete_tree_postorder fallback"
+how = "Create nested directory structure, delete it, verify platform-specific path used"
+expected = "llog.md contains DELETE_OK event; Windows shows WIN32_DELETE_PATH, Linux/macOS show POSTORDER_DELETE_PATH"
+
+[target]
+path = "W:\\Atest\\test-crossplatform-6"
+type = "dir"

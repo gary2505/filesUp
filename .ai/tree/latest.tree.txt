@@ -1,0 +1,253 @@
+Folder tree: V:\filesUp-ASC\src
+Generated: 2026-01-06T21:27:53.843Z
+Depth: 6 | Files: yes | Entries: 249
+
+src/
+├─ app/
+│  ├─ app.css
+│  ├─ app.html
+│  ├─ App.svelte
+│  └─ main.ts
+├─ features/
+│  ├─ folderbrowser/
+│  │  └─ folder-browser.svelte
+│  ├─ sidebar/
+│  │  └─ side-bar.svelte
+│  └─ tabs/
+├─ lib/
+│  └─ stores/
+│     ├─ activePanel.store.ts
+│     ├─ activeTab.store.ts
+│     ├─ bookmarkGroups.store.ts
+│     ├─ bookmarks.store.ts
+│     ├─ clipboard.store.ts
+│     ├─ clipboardMenuPosition.store.ts
+│     ├─ debug.store.ts
+│     ├─ globalSelection.store.ts
+│     ├─ index.ts
+│     ├─ inlineToolbar.store.ts
+│     ├─ mypc.store.ts
+│     ├─ openDocs.ts
+│     ├─ p2Mode.store.ts
+│     ├─ panelClipboard.ts
+│     ├─ panelStates.store.ts
+│     ├─ pastePerformanceStore.ts
+│     ├─ pinned.store.ts
+│     ├─ selectionIndexAdapter.ts
+│     ├─ settings.preview.ts
+│     ├─ settings.store.ts
+│     ├─ statusbar.store.ts
+│     ├─ tabGroupActions.ts
+│     ├─ tabGroupPersistence.ts
+│     ├─ tabGroups.store.ts
+│     ├─ thumbnails.store.ts
+│     ├─ toast.store.ts
+│     ├─ toastCenter.store.ts
+│     └─ utils.ts
+├─ platform/
+│  ├─ platform-features.ts
+│  ├─ platform-store.ts
+│  ├─ platform.ts
+│  └─ tauri-ready.ts
+├─ shared/
+│  ├─ concurrency/
+│  │  ├─ abort.ts
+│  │  ├─ inflight.ts
+│  │  ├─ lifecycle-token.ts
+│  │  ├─ once.ts
+│  │  └─ single-flight.ts
+│  ├─ env/
+│  ├─ events/
+│  │  ├─ event-registry.ts
+│  │  ├─ event-safety.ts
+│  │  └─ index.ts
+│  ├─ folder/
+│  │  ├─ capabilities.ts
+│  │  ├─ folderScanService.ts
+│  │  ├─ properties-dialog.svelte
+│  │  ├─ properties-store.ts
+│  │  └─ stats-cache.ts
+│  ├─ format/
+│  │  └─ format.ts
+│  ├─ io/
+│  │  └─ fs.wrapped.ts
+│  ├─ panels/
+│  │  └─ panel-states.ts
+│  ├─ path/
+│  │  ├─ copy-path-utils.ts
+│  │  ├─ index.ts
+│  │  ├─ path-id.ts
+│  │  ├─ path-resolver.ts
+│  │  └─ paths.ts
+│  ├─ runtime/
+│  │  ├─ index.ts
+│  │  ├─ invoke-safe.ts
+│  │  └─ safe-invoke.ts
+│  ├─ sessions/
+│  │  ├─ index.ts
+│  │  ├─ restore.ts
+│  │  └─ store.ts
+│  ├─ settings/
+│  │  ├─ extended.ts
+│  │  ├─ index.ts
+│  │  ├─ settings-group.json
+│  │  ├─ settings-io.ts
+│  │  ├─ settings-store.ts
+│  │  └─ settings.ts
+│  ├─ tauri/
+│  │  └─ index.ts
+│  ├─ types/
+│  │  ├─ index.ts
+│  │  └─ types.ts
+│  ├─ ui/
+│  │  ├─ body-sroll-lock.ts
+│  │  ├─ click-outside.ts
+│  │  ├─ font-size-utils.ts
+│  │  ├─ index.ts
+│  │  ├─ resize-activity.ts
+│  │  ├─ scroll-activity.ts
+│  │  ├─ select-field.svelte
+│  │  └─ toast.ts
+│  ├─ validate/
+│  │  ├─ naming/
+│  │  │  ├─ index.ts
+│  │  │  ├─ policy.ts
+│  │  │  └─ validate-folder-name.ts
+│  │  ├─ pinning/
+│  │  │  ├─ index.ts
+│  │  │  └─ validate-pinned.ts
+│  │  ├─ errors.ts
+│  │  └─ index.ts
+│  ├─ filemeta.ts
+│  ├─ files-group.ts
+│  ├─ global.d.ts
+│  ├─ safe-storage.ts
+│  └─ work-gate.ts
+├─ system/
+│  ├─ async/
+│  │  ├─ backoff.ts
+│  │  ├─ errors.ts
+│  │  ├─ fetch.ts
+│  │  ├─ inflightGate.ts
+│  │  ├─ invoke.ts
+│  │  ├─ latestGates.ts
+│  │  ├─ logger.ts
+│  │  ├─ policies.ts
+│  │  ├─ request.ts
+│  │  ├─ requestId.ts
+│  │  ├─ signals.ts
+│  │  └─ timeout.ts
+│  ├─ bug/
+│  │  └─ bugReporter.ts
+│  ├─ debug/
+│  │  ├─ console-commands.ts
+│  │  └─ console-hook.ts
+│  ├─ detectors/
+│  │  └─ double-write.ts
+│  ├─ logging/
+│  │  ├─ exception-log.svelte
+│  │  ├─ log-config.ts
+│  │  ├─ log-levels.ts
+│  │  ├─ log-service.ts
+│  │  ├─ log-viewer.store.ts
+│  │  ├─ log-viewer.svelte
+│  │  ├─ log.ts
+│  │  ├─ logger-tauri.ts
+│  │  └─ unified-logger.ts
+│  ├─ operations/
+│  │  ├─ action-gate.ts
+│  │  ├─ memory-guard.ts
+│  │  ├─ operation-manager.ts
+│  │  ├─ race-ops.ts
+│  │  └─ session-manager.svelte
+│  ├─ perf/
+│  │  ├─ heartbeat.ts
+│  │  └─ performance-monitor.ts
+│  ├─ telemetry/
+│  │  └─ telemetry-service.ts
+│  ├─ ux-controller/
+│  │  ├─ click-controller.ts
+│  │  ├─ controller-expansion.ts
+│  │  ├─ controller-per-node-click.ts
+│  │  ├─ dblclick-adaptive.ts
+│  │  ├─ dblclick-learner.ts
+│  │  └─ key-controller.ts
+│  ├─ cancel-token.ts
+│  ├─ gps.ts
+│  ├─ index.ts
+│  ├─ opsBus.ts
+│  ├─ startup-coordinator.ts
+│  ├─ startup-orchestrator.ts
+│  ├─ store-instrumentation.ts
+│  └─ write-bundle.ts
+├─ taskflow/
+│  ├─ contracts/
+│  │  ├─ boot-contract.ts
+│  │  ├─ check-updates-contract.ts
+│  │  ├─ index.ts
+│  │  ├─ open-folder-contract.ts
+│  │  └─ types.ts
+│  ├─ core/
+│  │  ├─ commands.ts
+│  │  ├─ debug-bundle.ts
+│  │  ├─ runtime.ts
+│  │  ├─ trace.ts
+│  │  └─ write-bundle.ts
+│  ├─ flows/
+│  │  ├─ boot-flow.ts
+│  │  ├─ boot.ts
+│  │  ├─ check-updates-flow.ts
+│  │  └─ open-folder-flow.ts
+│  ├─ runtime/
+│  │  ├─ dispatch.ts
+│  │  ├─ format-bundle.ts
+│  │  ├─ run-flow-with-contracts.ts
+│  │  └─ write-bundle.ts
+│  ├─ tasks/
+│  │  ├─ boot-task.ts
+│  │  ├─ check-updates-task.ts
+│  │  ├─ hello.ts
+│  │  └─ open-folder-task.ts
+│  └─ trace/
+│     ├─ index.ts
+│     └─ trace.ts
+├─ ui/
+│  ├─ languages/
+│  │  ├─ i18n_notUsed/
+│  │  │  └─ collator.ts
+│  │  ├─ _meta.json
+│  │  ├─ ar.json
+│  │  ├─ en.json
+│  │  ├─ es.json
+│  │  ├─ fr.json
+│  │  ├─ i18n.ts
+│  │  ├─ ja.json
+│  │  ├─ language-switcher.svelte
+│  │  ├─ ru.json
+│  │  └─ zh.json
+│  ├─ panels/
+│  │  ├─ P0/
+│  │  ├─ P1/
+│  │  ├─ P2/
+│  │  ├─ P3/
+│  │  └─ P4/
+│  ├─ settings/
+│  │  └─ settings-modal.svelte
+│  ├─ shell/
+│  ├─ statusbar/
+│  │  ├─ ClipboardIndicator.svelte
+│  │  ├─ index.ts
+│  │  ├─ openPathInP2.ts
+│  │  ├─ panelStates.store.ts
+│  │  ├─ statusbar-store.ts
+│  │  ├─ statusbar.store.ts
+│  │  ├─ StatusBar.svelte
+│  │  ├─ StatusBarProgress.svelte
+│  │  ├─ StatusBarSection.svelte
+│  │  └─ system-metrics.ts
+│  ├─ theme/
+│  │  └─ theme-switcher.svelte
+│  └─ widgets/
+│     └─ DebugBundleViewer.svelte
+├─ index.html
+└─ vite-env.d.ts

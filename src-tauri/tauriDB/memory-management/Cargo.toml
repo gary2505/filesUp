@@ -1,0 +1,25 @@
+[package]
+name = "memory-management"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# System monitoring
+sysinfo = "0.30"
+
+# Cache policies
+lru = { workspace = true }
+
+# Storage engine dependency
+storage-engine = { path = "../storage-engine" }
+
+uuid = { workspace = true }
+chrono = { workspace = true }

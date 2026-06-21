@@ -1,0 +1,55 @@
+Next Issue:
+
+2.1 Aslo add in context menu "Collapse all" ( collapse all node)
+and Smart Expand ( check if folder small expand all,
+ if folder big expand only one or two or three first levels)
+----
+P2/P3 panels listen and clear their local clipboard store via clearClipboardLocal().
+---
+
+ 
+ 1-line summary only. No reasoning.
+Be terse. Code only. No explanations.
+List of what needs testing.
+
+
+keep simple rules 
+1. If One panel (P2) open parent (D:\) and other panel (P3)
+ open a folder that is its children (D:\Test), then any action in P3 with folders/files
+  (delete, undo, redo, copy-paste and so on)
+ do not change P2 (do not change /resheshed). And Vice versa P3 parent -P2 children folder.
+
+ 2. If One panel (P2) open parent (D:\) and other panel P3
+ open a folder that is its children (D:\Test), then 
+ 2.1 if  in Parent (P2) the folder (D:\Test) was delete, then in P3 go up level 
+ (because no more the folder if undo  refresh tree).
+ 2.2  if  in Parent (P2)  in the folder (D:\Test) any items were changed (rename), 
+ then in P3 the items must be updated also.
+
+ 3. If One panel (P2) open (D:\) and other panel (P3)
+ open  the same disk/folder (D:\), then any action in P2/P3 with folders/files
+  (delete, undo, redo, copy-paste, rename and so on)
+ change P3/P2 (do not refresh whole tree, just add/change/remove item). 
+ ************************************************************************
+Contex menu Paste-Bin -> After bin click → keep paste icon visible but disabled/grayed + restore Copy/Cut/Rename/Delete
+Fix paste icon vertical centering — remove absolute positioning when no bin present
+----
+Contex menu Paste-Bin -> After bin click → in NavBar Top Copy-Paste-Rename-Delete menu  collapse Paste block and  keep paste icon visible but disabled/grayed + restore Copy/Cut/Rename/Delete
+Issue:  after cleaning clipboard in conex menu,  Paste block show that clipbord have items. (must be cleaning also and collapse).
+Audit what is files with context menu  with Paste
+and what is file with Navbar top flex copy-cut-paste-rename-delete menu.
+Create promp with the issue and list of files with path and line number.
+
+
+
+
+ -----
+ Problem: Context menu has excessive spacing, making it tall and hard to scan quickly.
+
+Changes:
+
+Row compression — Reduce item height and padding between rows
+Divider spacing — Remove/minimize gaps around horizontal separator lines
++New folder/file — Reduce font size by 1 step, shrink button dimensions
+Action icons — Set Copy, Cut, Paste, Rename, Delete icons to exactly 16px
+Result: Compact menu that fits more options in less vertical space without sacrificing clarity.

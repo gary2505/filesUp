@@ -1,0 +1,17 @@
+{
+	"promptTemplate": {
+		"footer": "\n\n---\n\n📝 RESPONSE:\n\n• no summary reports, 2-line report only (what/result)\n\n• Concise answers\n\n• Use memory, not re-read\n\n⚙️ CODE RULES:\n\n• Reuse patterns\n\n• No duplicate code\n\n• No runes ($state/$derived/$effect)\n\n• No Tauri plugins\n\n• Use DaisyUI\n\n• Follow conventions\n"
+	}
+}
+
+// "📝 RESPONSE:\n" +
+// "• 3-line report: what / why / result\n" +
+// "• Keep answers concise\n" +
+// "• Use memory context, don’t re-read full project\n\n" +
+// "⚙️ CODE RULES:\n" +
+// "• Reuse existing patterns\n" +
+// "• Avoid duplicate code\n" +
+// "• No Svelte runes ($state / $derived / $effect)\n" +
+// "• No Tauri plugins\n" +
+// "• Use DaisyUI components\n" +
+// "• Follow project conventions and clean code style\n"

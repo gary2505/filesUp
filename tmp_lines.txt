@@ -1,0 +1,49 @@
+﻿852: 			{/each}
+853: 			<!-- Ã°Å¸â€Â SEARCH: "pdf history undo redo buttons" | "separate undo redo favorite grid" -->
+854: 			<!-- ðŸ•Â CHANGED: 2026-06-11 Ã¢â‚¬â€ replace single toggle with separate Undo, Redo and Favorites buttons -->
+855: 			<!-- Undo -->
+856: 			<button
+857: 				class="btn btn-xs w-7 h-7 min-h-7 p-0 disabled:opacity-40 btn-ghost flex items-center justify-center"
+858: 				onclick={() => { if (controller?.canUndo) controller.undo(); }}
+859: 				disabled={!controller?.canUndo}
+860: 				title="Undo (Ctrl+Z)"
+861: 				aria-label="Undo"
+862: 			>
+863: 				<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+864: 					<path d="M9 14l-4-4 4-4"/>
+865: 					<path d="M5 10h8a6 6 0 1 1 0 12h-1"/>
+866: 				</svg>
+867: 			</button>
+868: 			<!-- Redo -->
+869: 			<button
+870: 				class="btn btn-xs w-7 h-7 min-h-7 p-0 disabled:opacity-40 btn-ghost flex items-center justify-center"
+871: 				onclick={() => { if (controller?.canRedo) controller.redo(); }}
+872: 				disabled={!controller?.canRedo}
+873: 				title="Redo (Ctrl+Y)"
+874: 				aria-label="Redo"
+875: 			>
+876: 				<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+877: 					<path d="M15 14l4-4-4-4"/>
+878: 					<path d="M19 10h-8a6 6 0 1 0 0 12h1"/>
+879: 				</svg>
+880: 			</button>
+881: 			<!-- Favorites toggle -->
+882: 			<button
+883: 				class="btn btn-xs w-7 h-7 min-h-7 p-0 btn-ghost flex items-center justify-center {showFavoriteToolsOnly ? 'text-warning' : ''}"
+884: 				onclick={toggleFavoriteToolsOnly}
+885: 				title={showFavoriteToolsOnly ? 'Show all tools' : 'Show favorite tools only'}
+886: 				aria-label="Toggle favorite tools"
+887: 				aria-pressed={showFavoriteToolsOnly}
+888: 			>
+889: 				<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill={showFavoriteToolsOnly ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+890: 					<path d="M12 2.75l2.84 5.75 6.34.92-4.59 4.48 1.08 6.33L12 17.24l-5.67 2.99 1.08-6.33-4.59-4.48 6.34-.92L12 2.75z"/>
+891: 				</svg>
+892: 			</button>
+893: 		</div>
+894: 	</div>
+895: 
+896: 	<!-- Divider -->
+897: 	{#if orientation === 'v'}
+898: 	<div class="mx-2 my-1 border-t border-base-300/60"></div>
+899: 
+900: 	<!-- FG/BG color control (mirrors toolbar-colors.svelte) -->

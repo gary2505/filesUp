@@ -1,0 +1,202 @@
+# UniLog Tag Registry
+# Maps component names to grep-friendly 3-char tags
+# Format: TAG: { components: [...], actor: "ActorName", emoji: "🔥" }
+
+APP:
+  components: [App, AppLayout, main]
+  actor: App
+  emoji: 🚀
+  scope: app
+
+NAV:
+  components: [FolderTreePanel, FolderTreeNavBar, NavigationBar]
+  actor: P2
+  emoji: 🖱️
+  scope: ui
+
+TRE:
+  components: [TreeStore, tree.store, FolderTree]
+  actor: TreeStore
+  emoji: 🌳
+  scope: tree
+
+SRT:
+  components: [AdaptiveSortManager, adaptive-sort-manager, SortCache]
+  actor: SortCache
+  emoji: 🔄
+  scope: ui
+
+SEL:
+  components: [SelectionStore, selection.store, GlobalSelection]
+  actor: Selection
+  emoji: ✅
+  scope: selection
+
+CLK:
+  components: [ClickController, click-controller, AdaptiveClick, actionGate]
+  actor: ClickCtrl
+  emoji: 🖱️
+  scope: ui
+
+FS:
+  components: [FolderService, folderService, FolderScan, folderPropertiesStore]
+  actor: FolderScan
+  emoji: 📂
+  scope: fs
+
+SES:
+  components: [SessionManager, sSession-manager, session-restore]
+  actor: Session
+  emoji: 💾
+  scope: session
+
+PRF:
+  components: [performanceMonitor, PerformanceGuard, performance-guard]
+  actor: PerfMon
+  emoji: ⚡
+  scope: perf
+
+ERR:
+  components: [ErrorHandler, error-boundary, safety-net]
+  actor: ErrHandler
+  emoji: ❌
+  scope: app
+
+THM:
+  components: [ThemeSwitcher, theme-switcher, theme.store]
+  actor: Theme
+  emoji: 🎨
+  scope: ui
+
+SYS:
+  components: [SystemMetrics, systemMetrics, memoryGuard]
+  actor: System
+  emoji: 🖥️
+  scope: app
+
+REQ:
+  components: [Request, request, async]
+  actor: Request
+  emoji: 🔄
+  scope: ipc
+
+TAB:
+  components: [TabManager, tab-manager, tabs.store]
+  actor: TabMgr
+  emoji: 📑
+  scope: tabs
+
+SET:
+  components: [SettingsStore, settings-store, SettingsPanel]
+  actor: Settings
+  emoji: ⚙️
+  scope: settings
+
+REN:
+  components: [RenameHandler, rename-handler]
+  actor: Rename
+  emoji: ✏️
+  scope: ui
+
+GPS:
+  components: [GlobalProgressSystem, gps]
+  actor: GPS
+  emoji: 📊
+  scope: gps
+
+P1:
+  components: [MyPCPanel]
+  actor: P1
+  emoji: 📁
+  scope: ui
+
+P2:
+  components: [P2-FolderTreePanel]
+  actor: P2
+  emoji: 📂
+  scope: ui
+
+P3:
+  components: [P3-FolderTreePanel, P3Preview]
+  actor: P3
+  emoji: 👁️
+  scope: ui
+
+CLI:
+  components: [ClipboardStore, clipboard.store, ClipboardMenu]
+  actor: Clipboard
+  emoji: 📋
+  scope: clipboard
+
+DRG:
+  components: [DragDrop, drag-drop, DragController]
+  actor: DragDrop
+  emoji: 🔄
+  scope: ui
+
+KEY:
+  components: [KeyboardHandler, keyboard-controller]
+  actor: Keyboard
+  emoji: ⌨️
+  scope: ui
+
+BKM:
+  components: [BookmarksBar, bookmarks-bar]
+  actor: Bookmarks
+  emoji: 🔖
+  scope: ui
+
+CTX:
+  components: [ContextMenu, context-menu]
+  actor: CtxMenu
+  emoji: 📋
+  scope: ui
+
+SRC:
+  components: [SearchPanel, search, SearchStore]
+  actor: Search
+  emoji: 🔍
+  scope: ui
+
+WDG:
+  components: [Widget]
+  actor: Widget
+  emoji: 🧩
+  scope: ui
+
+I18:
+  components: [i18n, LanguageLoader]
+  actor: I18n
+  emoji: 🌍
+  scope: i18n
+
+WIN:
+  components: [WindowManager, window]
+  actor: Window
+  emoji: 🪟
+  scope: window
+
+PLT:
+  components: [Platform, platform-specific]
+  actor: Platform
+  emoji: 💻
+  scope: platform
+
+TLM:
+  components: [Telemetry, telemetry]
+  actor: Telemetry
+  emoji: 📡
+  scope: telemetry
+
+LOG:
+  components: [LogViewer, log-viewer, unified-logger]
+  actor: Logger
+  emoji: 📝
+  scope: app
+
+# Default fallback for unmapped components
+DEF:
+  components: []
+  actor: Unknown
+  emoji: ❓
+  scope: app

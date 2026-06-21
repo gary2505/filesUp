@@ -1,0 +1,13 @@
+id = "055"
+name = "Janitor: Respects Age Threshold"
+runner = "test_janitor_threshold"
+restart = "normal"
+
+[description]
+what = "Verify janitor respects 7-day age threshold - keeps recent, deletes old"
+how = "create mixed age entries (3 day old + 10 day old) → run janitor → verify correct deletion"
+expected = "Events: JANITOR_THRESHOLD_CHECK, KEEP_RECENT, DELETE_EXPIRED. Threshold respected"
+
+[target]
+path = "W:\\Atest\\055-janitor-threshold"
+type = "dir"

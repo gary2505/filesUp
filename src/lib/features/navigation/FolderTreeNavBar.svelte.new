@@ -1,0 +1,565 @@
+<!-- FolderTreeNavBar Component - Extracted from FolderTreePanel -->
+<script lang="ts">
+  import { createEventDispatcher, onDestroy, tick } from 'svelte';
+  import SelectAllControl from '../folderTree/selection/SelectAllControl.svelte';
+  import NewViewControl from '../folderTree/controls/NewViewControl.svelte';
+  import SortGroupControl from '../folderTree/controls/SortGroupControl.svelte';
+  import { createComponentLogger } from '$lib/utils/log-levels';
+
+  // Create logger for this component
+  const logger = createComponentLogger('FolderTreeNavBar');
+
+  // ===== PROPS - Display State =====
+  export let currentPath: string = '';
+  export let currentFolderName: string = '';
+
+  // Navigation state (computed by parent)
+  export let canGoBack: boolean = false;
+  export let canGoForward: boolean = false; 
+  export let canGoUp: boolean = false;
+
+  // Selection state (computed by parent)
+  export let totalFiles: number = 0;
+  export let totalFolders: number = 0;
+  export let selectedFiles: Set<string> = new Set();
+  export let selectedFolders: Set<string> = new Set();
+  export let loading: boolean = false;
+
+  // Path editing state (managed by parent)
+  export let isEditingPath: boolean = false;
+  export let pathInputValue: string = '';
+
+  // Feature toggles for different panels
+  export let showSelectAll: boolean = true;
+  export let showNavButtons: boolean = true;
+  export let showViewControls: boolean = true;
+  export let showPathEdit: boolean = true;
+
+  // ===== EVENT DISPATCHER =====
+  const dispatch = createEventDispatcher<{
+    navigateBack: void;
+    navigateForward: void;
+    navigateUp: void;
+    pathEditStart: void;
+    pathEditCancel: void;
+    pathEditSubmit: { value: string };
+    pathEditKeydown: { event: KeyboardEvent };
+    select: { mode: 'all' | 'folders' | 'files' | 'none' };
+  }>();
+
+  // ===== INTERNAL STATE =====
+  let pathInputElement: HTMLInputElement | undefined;
+  let navbarElement: HTMLDivElement | undefined;
+  
+  // New: local edit buffer - no transforms while typing
+  let editValue = '';
+  
+  // Pointer tracking for outside-click handling
+  let pointerDownInside = false;
+
+  // When entering edit mode, seed editValue and focus
+  $: if (isEditingPath) {
+    // Seed from "pretty" value: show clean form (C:\foo\bar)
+    editValue = toCleanDisplay(pathInputValue || currentPath || '');
+    focusInputSoon();
+  }
+
+  async function focusInputSoon() {
+    await tick();
+    if (pathInputElement) {
+      pathInputElement.focus();
+      pathInputElement.select();
+    }
+  }
+
+  // ===== HELPERS: Clean <-> Parent Format =====
+  function toCleanDisplay(src: string): string {
+    if (!src) return '';
+    let s = src;
+    s = s.replace(/Local Disk \(([A-Z]):\)/g, '$1:');
+    s = s.replace(/\w+\s*\(([A-Z]):\)/g, '$1:');
+    s = s.replace(/\(([A-Z]):\)/g, '$1:');
+    s = s.replace(/([A-Z]:)\s*>\s*/g, '$1\\');
+    return s;
+  }
+
+  function toParentExpected(src: string): string {
+    // Map "C:" or "C:\foo\bar" -> "Local Disk (C:)" or "Local Disk (C:) > foo > bar"
+    const s = src.trim();
+    if (/^[A-Z]:$/i.test(s)) return `Local Disk (${s.toUpperCase()})`;
+    const m = s.match(/^([A-Z]):\\(.*)$/i);
+    if (m) {
+      const drive = m[1].toUpperCase();
+      const folders = m[2].split('\\').filter(Boolean);
+      return `Local Disk (${drive}:) > ${folders.join(' > ')}`;
+    }
+    // Fallback: return as-is (parent can validate)
+    return s;
+  }
+
+  // ===== OUTSIDE-CLICK HANDLING =====
+  function onPointerDownDoc(ev: PointerEvent) {
+    // Mark if pointer started inside navbar; prevents immediate cancel when clicking input
+    pointerDownInside = !!(navbarElement && navbarElement.contains(ev.target as Node));
+  }
+
+  function handleDocumentClick(event: MouseEvent) {
+    if (!isEditingPath) return;
+    if (!navbarElement) return;
+    if (pointerDownInside) return; // Started inside; ignore this click
+    if (!navbarElement.contains(event.target as Node)) {
+      logger.warn('🚨 [PathEdit] Document click outside navbar - canceling edit');
+      dispatch('pathEditCancel');
+    }
+  }
+
+  // Wire listeners only in edit mode
+  $: {
+    if (isEditingPath) {
+      logger.debug('📝 [PathEdit] Adding document listeners');
+      document.addEventListener('pointerdown', onPointerDownDoc, true);
+      document.addEventListener('click', handleDocumentClick, true);
+    } else {
+      logger.debug('📝 [PathEdit] Removing document listeners');
+      document.removeEventListener('pointerdown', onPointerDownDoc, true);
+      document.removeEventListener('click', handleDocumentClick, true);
+    }
+  }
+
+  // ===== COMPUTED PROPERTIES =====
+  // Format tooltip path to show drive letters as "C:" instead of "Local Disk (C:)"
+  $: displayTooltipPath = (() => {
+    if (!currentPath) return '';
+    
+    // Replace various drive patterns in the full path for tooltip
+    let cleanPath = currentPath;
+    
+    // Replace "Local Disk (X:)" with "X:"
+    cleanPath = cleanPath.replace(/Local Disk \(([A-Z]):\)/g, '$1:');
+    
+    // Replace other patterns like "System (X:)" or "Drive (X:)" with "X:"
+    cleanPath = cleanPath.replace(/\w+\s*\(([A-Z]):\)/g, '$1:');
+    
+    // Replace any standalone "(X:)" with "X:"
+    cleanPath = cleanPath.replace(/\(([A-Z]):\)/g, '$1:');
+    
+    return cleanPath;
+  })();
+
+  // ===== INTERNAL EVENT HANDLERS =====
+  function handlePathInputChange(e: Event) {
+    editValue = (e.target as HTMLInputElement).value; // No transforms while typing
+    logger.debug('📝 [PathEdit] Input changed (no transform):', editValue);
+  }
+
+  function handlePathEditKeydown(event: KeyboardEvent) {
+    logger.debug('📝 [PathEdit] Key pressed:', event.key);
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      const parentValue = toParentExpected(editValue);
+      logger.debug('📝 [PathEdit] Enter pressed - submitting:', { editValue, parentValue });
+      dispatch('pathEditSubmit', { value: parentValue });
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      logger.debug('📝 [PathEdit] Escape pressed - canceling');
+      dispatch('pathEditCancel');
+    } else {
+      // Bubble for parent if needed
+      dispatch('pathEditKeydown', { event });
+    }
+  }
+
+  function handlePathEditBlur() {
+    logger.warn('🚨 [PathEdit] BLUR EVENT FIRED!');
+    // Single source of truth for cancel on losing focus
+    dispatch('pathEditCancel');
+  }
+
+  function handlePathEditClick() {
+    logger.warn('🚨 [PathEdit] CLICK TO START EDIT MODE!');
+    logger.debug('📝 [PathEdit] Starting path edit mode');
+    dispatch('pathEditStart');
+  }
+
+  function handlePathEditKeyPress(event: KeyboardEvent) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      dispatch('pathEditStart');
+    }
+  }
+
+  function handleSelectEvent(event: CustomEvent<{ mode: 'all' | 'folders' | 'files' | 'none' }>) {
+    dispatch('select', event.detail);
+  }
+
+  // ===== LOGGING =====
+  $: {
+    logger.debug('NavBar state:', {
+      currentPath,
+      currentFolderName,
+      canGoBack,
+      canGoForward,
+      canGoUp,
+      totalFiles,
+      totalFolders,
+      loading,
+      isEditingPath
+    });
+  }
+
+  // Monitor path editing state changes
+  $: {
+    if (isEditingPath) {
+      logger.warn('🟢 [PathEdit] ENTERED edit mode:', {
+        pathInputValue,
+        editValue,
+        currentPath,
+        currentFolderName
+      });
+    } else {
+      logger.warn('🔴 [PathEdit] EXITED edit mode:', {
+        pathInputValue,
+        editValue,
+        currentPath,
+        currentFolderName
+      });
+    }
+  }
+
+  // Monitor path value changes
+  $: {
+    logger.debug('📝 [PathEdit] Path values changed:', {
+      pathInputValue,
+      editValue,
+      isEditingPath
+    });
+  }
+
+  // Monitor folder path changes from parent
+  $: {
+    logger.warn('🗂️ [FolderChange] Current folder changed:', {
+      currentPath,
+      currentFolderName,
+      isEditingPath
+    });
+  }
+
+  // Cleanup on component destroy
+  onDestroy(() => {
+    logger.debug('📝 [PathEdit] Component destroying - cleaning up listeners');
+    document.removeEventListener('pointerdown', onPointerDownDoc, true);
+    document.removeEventListener('click', handleDocumentClick, true);
+  });
+</script>
+
+<!-- Navigation Header with back/forward/up buttons and current folder -->
+<div class="folder-tree-navbar bg-green-200" role="banner" aria-label="Folder navigation toolbar" bind:this={navbarElement}>
+  
+  <!-- Left Section: Selection + Navigation -->
+  <div class="navbar-left">
+    {#if showSelectAll}
+      <div class="navbar-section-select">
+        <SelectAllControl
+          {totalFolders}
+          {totalFiles}
+          {selectedFolders}
+          {selectedFiles}
+          disabled={loading}
+          on:select={handleSelectEvent}
+        />
+      </div>
+    {/if}
+    
+    {#if showNavButtons}
+      <div class="navbar-section-nav nav-group" role="group" aria-label="Folder navigation">
+        <!-- Back button -->
+        <button
+          type="button"
+          class="nav-button"
+          class:nav-button--disabled={!canGoBack}
+          disabled={!canGoBack}
+          on:click={() => dispatch('navigateBack')}
+          title={canGoBack ? "Go back (Alt+←)" : "Go back (disabled)"}
+          aria-label="Go back"
+        >
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4m8-8l-8 8 8 8"/>
+          </svg>
+        </button>
+        
+        <!-- Forward button -->
+        <button
+          type="button"
+          class="nav-button"
+          class:nav-button--disabled={!canGoForward}
+          disabled={!canGoForward}
+          on:click={() => dispatch('navigateForward')}
+          title={canGoForward ? "Go forward (Alt+→)" : "Go forward (disabled)"}
+          aria-label="Go forward"
+        >
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12h16m-8-8l8 8-8 8"/>
+          </svg>
+        </button>
+        
+        <!-- Up button -->
+        <button
+          type="button"
+          class="nav-button"
+          class:nav-button--disabled={!canGoUp}
+          disabled={!canGoUp}
+          on:click={() => dispatch('navigateUp')}
+          title={canGoUp ? "Go up one level (Alt+↑)" : "Go up (at root level)"}
+          aria-label="Go up one level"
+        >
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4V20m-8-8l8-8 8 8"/>
+          </svg>
+        </button>
+      </div>
+    {/if}
+  </div>
+
+  <!-- Center Section: Path Display/Edit -->
+  {#if showPathEdit}
+    <div class="navbar-center">
+      {#if isEditingPath}
+        <!-- Path input mode -->
+        <input
+          type="text"
+          class="path-input"
+          bind:this={pathInputElement}
+          bind:value={editValue}
+          on:input={handlePathInputChange}
+          on:keydown={handlePathEditKeydown}
+          on:blur={handlePathEditBlur}
+          placeholder="Enter path..."
+          spellcheck={false}
+          aria-label="Edit current path"
+        />
+      {:else}
+        <!-- Path display mode -->
+        {#if currentFolderName}
+          <div
+            class="path-display" 
+            role="button" 
+            tabindex="0"
+            on:click={handlePathEditClick} 
+            on:keydown={handlePathEditKeyPress}
+            title="Click to edit path: {displayTooltipPath}"
+            aria-label="Current folder: {currentFolderName}. Click to edit path."
+          >
+            <span class="current-folder-name">
+              {currentFolderName}
+            </span>
+          </div>
+        {:else}
+          <div 
+            class="path-display" 
+            role="button" 
+            tabindex="0"
+            on:click={handlePathEditClick} 
+            on:keydown={handlePathEditKeyPress}
+            title="Click to edit path"
+            aria-label="No folder selected. Click to edit path."
+          >
+            <span class="text-base-content/50">Select a folder</span>
+          </div>
+        {/if}
+      {/if}
+    </div>
+  {/if}
+
+  <!-- Right Section: View Controls -->
+  {#if showViewControls}
+    <div class="navbar-right">
+      <slot name="view-controls">
+        <!-- Default: Include the complex popup components -->
+        <div class="flex items-center gap-2">
+          <NewViewControl />
+          <SortGroupControl />
+        </div>
+      </slot>
+    </div>
+  {/if}
+</div>
+
+<style lang="postcss">
+  /* Base navbar styles */
+  .folder-tree-navbar {
+    display: flex;
+    align-items: center;
+    padding: 4px 6px;
+    background-color: hsl(var(--b2));
+    border-bottom: 1px solid hsl(var(--bc) / 0.1);
+    gap: 6px;
+    flex-shrink: 0;
+    min-height: 36px;
+  }
+
+  /* Left section */
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .navbar-section-select {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-section-nav {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  /* Navigation buttons */
+  .nav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    border-radius: 0;
+    cursor: pointer;
+    color: hsl(var(--bc) / 0.8);
+    transition: all 0.15s ease;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-button:hover:not(:disabled) {
+    background-color: hsl(var(--bc) / 0.06);
+    color: hsl(var(--bc));
+  }
+
+  .nav-button:active:not(:disabled) {
+    background-color: hsl(var(--bc) / 0.12);
+  }
+
+  .nav-button--disabled,
+  .nav-button:disabled {
+    cursor: not-allowed;
+    color: hsl(var(--bc) / 0.35);
+    opacity: 0.9;
+    background: transparent;
+  }
+
+  /* Connected control group styling */
+  .nav-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    padding: 1px;
+    background: hsl(var(--b1));
+    border: 1px solid hsl(var(--bc) / 0.12);
+    border-radius: 6px;
+    box-shadow: none;
+    overflow: hidden;
+  }
+
+  .nav-group:focus-within {
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12);
+  }
+
+  .nav-group .nav-button + .nav-button {
+    box-shadow: inset 1px 0 0 0 hsl(var(--bc) / 0.06);
+  }
+
+  .nav-group .nav-button:first-child {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+  }
+
+  .nav-group .nav-button:last-child {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+  }
+
+  /* Center section */
+  .navbar-center {
+    flex: 0 0 20%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 120px;
+  }
+
+  /* Path display/edit */
+  .path-display {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    background: hsl(var(--b1));
+    border: 1px solid hsl(var(--bc) / 0.1);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-width: 150px;
+    max-width: 350px;
+  }
+
+  .path-display:hover {
+    background: hsl(var(--b2));
+    border-color: hsl(var(--bc) / 0.2);
+  }
+
+  .path-display:focus {
+    outline: none;
+    border-color: hsl(var(--p));
+    box-shadow: 0 0 0 3px hsl(var(--p) / 0.12);
+  }
+
+  .current-folder-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: hsl(var(--bc));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .path-input {
+    padding: 4px 8px;
+    background: hsl(var(--b1));
+    border: 1px solid hsl(var(--p));
+    border-radius: 4px;
+    font-size: 13px;
+    color: hsl(var(--bc));
+    outline: none;
+    min-width: 150px;
+    max-width: 350px;
+    box-shadow: 0 0 0 2px hsl(var(--p) / 0.12);
+  }
+
+  .path-input:focus {
+    border-color: hsl(var(--p));
+    box-shadow: 0 0 0 2px hsl(var(--p) / 0.2);
+  }
+
+  /* Right section */
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  /* Responsive behavior */
+  @media (max-width: 768px) {
+    .navbar-center {
+      min-width: 120px;
+    }
+    
+    .path-display,
+    .path-input {
+      min-width: 120px;
+      max-width: 200px;
+    }
+  }
+</style>

@@ -1,0 +1,13 @@
+id = "DeleteEngine.PermanentDirect"
+name = "Direct Permanent Delete (Checkbox ON)"
+runner = "delete_permanent_direct"
+restart = "normal"
+
+[description]
+what = "User enabled permanent delete checkbox, skip Recycle Bin"
+how = "create test folder → call delete_stage_and_purge(is_permanently=true) → verify PURGE_START"
+expected = "Events: PURGE_START, PERMANENT_OK. No TRY_BIN (skipped)"
+
+[target]
+path = "W:\\Atest\\007-permanent"
+type = "dir"

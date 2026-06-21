@@ -1,0 +1,13 @@
+id = "DeleteEngine.MetadataJSON"
+name = "Metadata JSON Created During Staging"
+runner = "verify_metadata_json"
+restart = "normal"
+
+[description]
+what = "Verify metadata JSON file created with correct structure"
+how = "stage test file → check .meta file exists → parse JSON → verify fields"
+expected = "JSON contains: original_path, timestamp, permanent flag"
+
+[target]
+path = "W:\\Atest\\009-meta-test.txt"
+type = "file"

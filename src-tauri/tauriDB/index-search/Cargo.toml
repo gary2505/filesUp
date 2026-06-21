@@ -1,0 +1,25 @@
+[package]
+name = "index-search"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# Full-text search
+# tantivy = "0.21"  # Temporarily disabled due to zstd compilation issue
+
+# Vector search
+# hnsw = "0.1"  # Approximate nearest neighbor
+
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# Dependencies on other modules
+storage-engine = { path = "../storage-engine" }

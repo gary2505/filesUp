@@ -1,0 +1,15 @@
+{
+	"framework": "svelte",
+	"vite": true,
+	"devtools": {
+		"componentInspector": true,
+		"sourceMap": true,
+		"hotReload": true
+	},
+	"breakpoints": {
+		"svelte": {
+			"extensions": [".svelte"],
+			"language": "javascript"
+		}
+	}
+}

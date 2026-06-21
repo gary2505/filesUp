@@ -1,0 +1,13 @@
+id = "063"
+name = "Integration: Real Delete Engine - Cancel Token"
+runner = "test_integration_cancel"
+restart = "normal"
+
+[description]
+what = "Integration test: Delete with cancel token integration"
+how = "start delete of 50 files → trigger cancel → verify partial state → cleanup"
+expected = "Events: INTEGRATION_START, CANCEL_RECEIVED, PARTIAL_DELETE, INTEGRATION_COMPLETE"
+
+[target]
+path = "W:\\Atest\\063-integration-cancel"
+type = "dir"

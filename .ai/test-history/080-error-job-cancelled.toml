@@ -1,0 +1,8 @@
+id = "080"
+name = "Error Path: Job Cancelled by User"
+runner = "test_error_job_cancelled"
+priority = 11
+tags = ["error", "cancel", "job", "p11"]
+
+[target]
+path = "V:\\filesUp\\.ai\\test-arena\\err-job"

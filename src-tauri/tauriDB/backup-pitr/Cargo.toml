@@ -1,0 +1,23 @@
+[package]
+name = "backup-pitr"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# Compression - TODO: Add back when implementing
+# lz4 = "1.24"
+
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# Dependencies on other modules
+storage-engine = { path = "../storage-engine" }
+transaction-durability = { path = "../transaction-durability" }

@@ -1,0 +1,111 @@
+<!--
+  TreeRow.svelte - Single virtualized tree row component
+  Renders one node without recursive children (for VirtualListHost)
+-->
+<script lang="ts" context="module">
+  // Global counter to limit logs across all instances
+  let globalRenderCount = 0;
+</script>
+
+<script lang="ts">
+  import type { TreeNode } from '$lib/utils/types';
+  import { createEventDispatcher, onMount } from 'svelte';
+  
+  export let node: TreeNode;
+  export let level: number = 1;
+  export let selection: any = null;
+  
+  const dispatch = createEventDispatcher();
+  
+  $: isSelected = selection && $selection?.selected.has(node.item.path);
+  $: indentPx = (level - 1) * 20;
+
+  // Log only first 10 renders across all instances
+  onMount(() => {
+    globalRenderCount++;
+    if (globalRenderCount === 1) {
+      console.log(`🌲 [TreeRow] First row rendered: ${node.item.name} (level ${level})`);
+    } else if (globalRenderCount === 10) {
+      console.log(`🌲 [TreeRow] 10th row rendered, suppressing further logs...`);
+    }
+  });
+</script>
+
+<div
+  class="tree-row"
+  class:selected={isSelected}
+  style="padding-left: {indentPx}px;"
+  role="treeitem"
+  aria-level={level}
+  aria-selected={isSelected}
+  aria-expanded={node.item.is_directory ? node.expanded : undefined}
+  tabindex="0"
+  on:click={() => dispatch('selectNode', { node })}
+  on:dblclick={() => dispatch('doubleClick', { node })}
+  on:keydown={(e) => e.key === 'Enter' && dispatch('selectNode', { node })}
+>
+  {#if node.item.is_directory}
+    <button
+      class="expand-button"
+      on:click|stopPropagation={() => dispatch('toggle', { node })}
+    >
+      {node.expanded ? '▼' : '▶'}
+    </button>
+  {:else}
+    <span class="expand-spacer"></span>
+  {/if}
+  
+  <span class="icon">{node.item.is_directory ? '📁' : '📄'}</span>
+  <span class="name">{node.item.name}</span>
+</div>
+
+<style>
+  .tree-row {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 4px 8px;
+    cursor: pointer;
+    user-select: none;
+  }
+  
+  .tree-row:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+  
+  .tree-row.selected {
+    background: rgba(59, 130, 246, 0.1);
+  }
+  
+  .expand-button {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    margin-right: 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+  
+  .expand-spacer {
+    width: 20px;
+    margin-right: 4px;
+  }
+  
+  .icon {
+    margin-right: 8px;
+    font-size: 16px;
+  }
+  
+  .name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>
+

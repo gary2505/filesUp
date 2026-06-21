@@ -1,0 +1,20 @@
+📝 RESPONSE RULES:
+• No summary reports, 3-line report only (what/why/result)
+• Concise answers
+• Use memory, not re-read
+
+⚙️ CODE RULES:
+• Reuse existing patterns
+• No duplicate code
+• No Svelte runes ($state/$derived/$effect)
+• No Tauri plugins
+• Use DaisyUI
+• Follow existing conventions
+
+🏗️ ARCHITECTURE:
+• Tauri 2 + Svelte 5 (legacy syntax)
+• FilesUP file manager app
+• Panel-based UI (P0/P1/P2/P3/P4)
+• Current work: P2 refactoring (extract from 5448-line FolderTreePanel)
+
+

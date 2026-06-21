@@ -1,0 +1,13 @@
+id = "027"
+name = "Progress Bytes Tracking Accuracy"
+runner = "test_progress_bytes"
+restart = "normal"
+
+[description]
+what = "Verify accurate tracking of processed bytes during deletion"
+how = "create 20 files (~250KB each) → delete with byte tracking → verify done_bytes accuracy"
+expected = "Events: PROGRESS_START, PROGRESS_BYTES (multiple), PROGRESS_COMPLETE. Byte counts match actual file sizes"
+
+[target]
+path = "W:\\Atest\\027-progress-bytes"
+type = "dir"

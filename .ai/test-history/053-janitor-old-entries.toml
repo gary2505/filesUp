@@ -1,0 +1,13 @@
+id = "053"
+name = "Janitor: Clean Old Staging Entries"
+runner = "test_janitor_old_entries"
+restart = "normal"
+
+[description]
+what = "Verify janitor task cleans staging entries older than 7 days"
+how = "create old entries with past timestamps → run janitor → verify old entries removed"
+expected = "Events: JANITOR_START, ENTRIES_DELETED, JANITOR_COMPLETE. Old entries cleaned"
+
+[target]
+path = "W:\\Atest\\053-janitor-old"
+type = "dir"

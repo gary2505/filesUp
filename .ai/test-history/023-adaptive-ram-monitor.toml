@@ -1,0 +1,13 @@
+id = "AdaptiveLimiter.RAMMonitor"
+name = "Monitor RAM During Operations"
+runner = "test_adaptive_ram_monitor"
+restart = "normal"
+
+[description]
+what = "Monitor available RAM during file operations"
+how = "Create large operation → monitor memory → verify tracking"
+expected = "RAM monitored, stays within safe limits (<500MB)"
+
+[target]
+path = "W:\\Atest\\023-ram-monitor"
+type = "dir"

@@ -1,0 +1,133 @@
+{
+	"extends": ["@typescript-eslint/recommended", "eslint:recommended", "plugin:svelte/recommended"],
+	"parser": "@typescript-eslint/parser",
+	"plugins": ["@typescript-eslint", "import"],
+	"parserOptions": {
+		"sourceType": "module",
+		"ecmaVersion": 2020,
+		"extraFileExtensions": [".svelte"]
+	},
+	"env": {
+		"browser": true,
+		"es2017": true,
+		"node": true
+	},
+	"overrides": [
+		{
+			"files": ["*.svelte"],
+			"parser": "svelte-eslint-parser",
+			"parserOptions": {
+				"parser": "@typescript-eslint/parser"
+			}
+		}
+	],
+	"rules": {
+		// Import boundary enforcement
+		"import/no-restricted-paths": [
+			"error",
+			{
+				"zones": [
+					{
+						"target": "./src/lib/components/**/*",
+						"from": "./src/lib/services/**/*",
+						"except": [
+							"./src/lib/stores/**/*",
+							"./src/lib/platform/**/*",
+							"./src/lib/utils/**/*",
+							"./src/lib/types.ts"
+						]
+					},
+					{
+						"target": "./src/lib/stores/**/*",
+						"from": "./src/lib/components/**/*"
+					},
+					{
+						"target": "./src/lib/services/**/*",
+						"from": "./src/lib/components/**/*"
+					},
+					{
+						"target": "./src/lib/platform/**/*",
+						"from": "./src/lib/stores/**/*"
+					},
+					{
+						"target": "./src/lib/utils/**/*",
+						"from": "./src/lib/stores/**/*"
+					},
+					{
+						"target": "./src/lib/types.ts",
+						"from": "./src/lib/**/*",
+						"except": []
+					}
+				]
+			}
+		],
+		// Ban direct Tauri imports outside designated modules
+		"import/no-restricted-imports": [
+			"error",
+			{
+				"patterns": [
+					{
+						"group": ["@tauri-apps/api/*"],
+						"message": "Direct Tauri imports not allowed. Use $lib/tauri/ipc or $lib/platform instead."
+					}
+				],
+				"paths": [
+					{
+						"name": "@tauri-apps/api/core",
+						"importNames": ["invoke"],
+						"message": "Use invoke from $lib/tauri/ipc instead for consistent error handling."
+					}
+				]
+			}
+		],
+		// Enforce naming conventions
+		"@typescript-eslint/naming-convention": [
+			"error",
+			{
+				"selector": "default",
+				"format": ["camelCase"]
+			},
+			{
+				"selector": "variable",
+				"format": ["camelCase", "UPPER_CASE", "PascalCase"]
+			},
+			{
+				"selector": "parameter",
+				"format": ["camelCase"],
+				"leadingUnderscore": "allow"
+			},
+			{
+				"selector": "memberLike",
+				"format": ["camelCase"]
+			},
+			{
+				"selector": "typeLike",
+				"format": ["PascalCase"]
+			}
+		],
+		// Prevent circular dependencies
+		"import/no-cycle": "error",
+
+		// General good practices
+		"@typescript-eslint/no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+		"@typescript-eslint/no-explicit-any": "warn",
+		"prefer-const": "error"
+	},
+	"settings": {
+		"import/resolver": {
+			"typescript": {
+				"alwaysTryTypes": true,
+				"project": "./tsconfig.json"
+			}
+		}
+	},
+	"ignorePatterns": [
+		"**/*.md",
+		"README*.md",
+		"**/README*.md",
+		"node_modules/",
+		".svelte-kit/",
+		"dist/",
+		"build/"
+	]
+}

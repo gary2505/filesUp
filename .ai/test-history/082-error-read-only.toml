@@ -1,0 +1,8 @@
+id = "082"
+name = "Error Path: Read-Only File"
+runner = "test_error_read_only"
+priority = 11
+tags = ["error", "readonly", "permission", "p11"]
+
+[target]
+path = "V:\\filesUp\\.ai\\test-arena\\err-readonly"

@@ -1,0 +1,13 @@
+id = "WorkerPool.CancelToken"
+name = "Cancel Token Stops Deletion"
+runner = "test_cancel_token_delete"
+restart = "normal"
+
+[description]
+what = "CancelToken integration with delete operations"
+how = "Create 20 files → start delete → verify cancellation handling"
+expected = "Cancellation detected, operation stopped gracefully"
+
+[target]
+path = "W:\\Atest\\015-cancel"
+type = "dir"

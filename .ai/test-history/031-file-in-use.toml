@@ -1,0 +1,13 @@
+id = "031"
+name = "Handle File In Use Error"
+runner = "test_file_in_use"
+restart = "normal"
+
+[description]
+what = "Verify handling of locked/in-use files during deletion"
+how = "simulate file-in-use scenario → log FILE_LOCKED event → verify retry/skip behavior"
+expected = "Events: FILE_LOCKED, RETRY_ATTEMPT or SKIP_LOCKED. Operation continues with other files"
+
+[target]
+path = "W:\\Atest\\031-locked"
+type = "dir"

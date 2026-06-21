@@ -1,0 +1,13 @@
+id = "AdaptiveLimiter.CPUHigh"
+name = "Reduce Workers When CPU >80%"
+runner = "test_adaptive_cpu_high"
+restart = "normal"
+
+[description]
+what = "AdaptiveLimiter reduces workers when CPU% exceeds target"
+how = "Simulate high CPU load → verify adaptive controller response"
+expected = "System detects high CPU, logs adaptive behavior"
+
+[target]
+path = "W:\\Atest\\021-cpu-high"
+type = "dir"

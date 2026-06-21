@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "driver": "mssql",
+  "header": {
+    "title": "SQL Server Help & Quick Reference",
+    "subtitle": "Practical reference for working with Microsoft SQL Server in this app, plus the operating guide for the built-in AI Support Agent.",
+    "footer": "Need help? Ask the AI Support Agent in the chat panel — it's tuned specifically for SQL Server and this app's MSSQL workflow."
+  },
+  "sections": [
+    {
+      "id": "official",
+      "icon": "📘",
+      "title": "Official SQL Server Resources",
+      "type": "links",
+      "show_url": true,
+      "items": [
+        { "label": "SQL Server documentation home", "url": "https://learn.microsoft.com/en-us/sql/sql-server/" },
+        { "label": "Transact-SQL reference", "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver17" },
+        { "label": "CREATE TABLE", "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql?view=sql-server-ver17" },
+        { "label": "Data types", "url": "https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-types-transact-sql?view=sql-server-ver17" },
+        { "label": "Reserved keywords", "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/reserved-keywords-transact-sql?view=sql-server-ver17" },
+        { "label": "Schemas", "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/ownership-and-user-schema-separation?view=sql-server-ver17" }
+      ]
+    },
+    {
+      "id": "ai-agent",
+      "icon": "🤖",
+      "title": "About the AI Support Agent",
+      "type": "prose",
+      "paragraphs": [
+        "This app includes an AI agent that answers SQL Server questions. It follows SQL Server-specific rules so you do not get SQLite, MySQL, or PostgreSQL advice mixed into MSSQL answers."
+      ],
+      "label": "The agent will:",
+      "bullets": [
+        "Separate engine behavior from app-specific UI behavior.",
+        "Answer in SQL Server terms such as `schema`, `IDENTITY`, `TOP`, and `NVARCHAR`.",
+        "Generate or simplify T-SQL using SQL Server-safe syntax.",
+        "Call out when something is an app rule rather than a SQL Server engine rule."
+      ],
+      "note": "When the topic is specific to this app's MSSQL workflow, the agent should say so explicitly."
+    },
+    {
+      "id": "concepts",
+      "icon": "🧠",
+      "title": "Core SQL Server Concepts (Quick Reference)",
+      "type": "concepts",
+      "items": [
+        {
+          "title": "Schemas are required",
+          "text": "In SQL Server, a table always belongs to a schema such as `dbo`. If you omit the schema, SQL Server uses the login's default schema.",
+          "code": "SELECT * FROM [dbo].[Users];",
+          "note": "In this app, MSSQL object targeting uses both database name and SQL schema so duplicate table names do not collide.",
+          "link": { "label": "Schema overview", "url": "https://learn.microsoft.com/en-us/sql/relational-databases/security/authentication-access/ownership-and-user-schema-separation?view=sql-server-ver17" }
+        },
+        {
+          "title": "`IDENTITY` for auto-numbering",
+          "text": "Use `IDENTITY(1,1)` on one numeric column when you want SQL Server to auto-generate values.",
+          "code": "CREATE TABLE [dbo].[Roles] (\n    [ID] INT IDENTITY(1,1) PRIMARY KEY,\n    [RoleName] NVARCHAR(100) NOT NULL\n);",
+          "link": { "label": "IDENTITY property", "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql-identity-property?view=sql-server-ver17" }
+        },
+        {
+          "title": "Use `TOP`, not `LIMIT`",
+          "text": "SQL Server does not support `LIMIT`. Use `TOP (n)` for the first rows, or `ORDER BY ... OFFSET ... FETCH` for paging.",
+          "code": "SELECT TOP (500) * FROM [dbo].[Users];\n\nSELECT *\nFROM [dbo].[Users]\nORDER BY [ID]\nOFFSET 500 ROWS FETCH NEXT 500 ROWS ONLY;",
+          "link": { "label": "TOP clause", "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql?view=sql-server-ver17" }
+        },
+        {
+          "title": "Primary keys and uniqueness",
+          "text": "Foreign keys must reference columns that are `PRIMARY KEY` or `UNIQUE`, and the participating column types must be compatible.",
+          "link": { "label": "PRIMARY and FOREIGN KEY docs", "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql?view=sql-server-ver17" }
+        },
+        {
+          "title": "`TRUNCATE TABLE` exists",
+          "text": "Unlike SQLite, SQL Server supports `TRUNCATE TABLE` for fast removal of all rows when allowed.",
+          "code": "TRUNCATE TABLE [dbo].[Logs];",
+          "note": "Use `DELETE` instead when foreign keys, triggers, or permissions make `TRUNCATE` unsuitable."
+        },
+        {
+          "title": "Transactions and locking",
+          "text": "SQL Server supports multiple isolation levels and uses row/page/table locking depending on the workload and plan.",
+          "link": { "label": "Transaction locking and row versioning guide", "url": "https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide?view=sql-server-ver17" }
+        },
+        {
+          "title": "Other essentials",
+          "bullets": [
+            "Bracket quoting is standard in this app: `[dbo].[TableName]`, `[ColumnName]`.",
+            "Common string types are `VARCHAR` and `NVARCHAR`; use `NVARCHAR` for Unicode text.",
+            "Views, indexes, triggers, and stored procedures are first-class SQL Server objects.",
+            "`BIT` is the usual true/false-style storage type in SQL Server."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keywords",
+      "icon": "🔑",
+      "title": "Common SQL Server Reserved Keywords",
+      "type": "keywords",
+      "intro": "These should be avoided as table or column names. If you must use them, bracket-quote them like `[Order]`.",
+      "block": "ADD         ALL         ALTER       AND         ANY         AS\nASC         AUTHORIZATION BACKUP      BEGIN       BETWEEN     BREAK\nBROWSE      BULK        BY          CASCADE     CASE        CHECK\nCOLUMN      COMMIT      CONSTRAINT  CONTINUE    CREATE      CROSS\nCURRENT     CURRENT_DATE CURRENT_TIME CURRENT_TIMESTAMP CURRENT_USER\nDATABASE    DBCC        DEALLOCATE  DECLARE     DEFAULT     DELETE\nDENY        DESC        DISTINCT    DROP        ELSE        END\nEXEC        EXECUTE     EXISTS      FETCH       FOREIGN     FROM\nFULL        FUNCTION    GRANT       GROUP       HAVING      IF\nIN          INDEX       INNER       INSERT      INTERSECT   INTO\nIS          JOIN        KEY         LEFT        LIKE        MERGE\nNOT         NULL        OF          ON          OPEN        OR\nORDER       OUTER       PRIMARY     PROCEDURE   REFERENCES  RETURN\nREVOKE      RIGHT       ROLLBACK    ROWCOUNT    SELECT      SET\nTABLE       THEN        TO          TOP         TRAN        TRIGGER\nTRUNCATE    UNION       UNIQUE      UPDATE      USER        VALUES\nVIEW        WHEN        WHERE       WITH",
+      "link": { "label": "Full Transact-SQL keyword list", "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/reserved-keywords-transact-sql?view=sql-server-ver17" }
+    },
+    {
+      "id": "identifier-rules",
+      "icon": "✅",
+      "title": "Identifier Rules (Best Practices)",
+      "type": "rules",
+      "bullets": [
+        "Always think in two parts for tables: `schema.object`.",
+        "Use letters, digits, and underscores for portable names.",
+        "Use `PascalCase` or `snake_case`, but keep it consistent within one database.",
+        "Avoid reserved keywords even though bracket quoting works.",
+        "Prefer singular or role-based table names such as `UserRole` or `user_roles`.",
+        "Keep names short enough to stay readable in grids, DDL, and query tabs."
+      ],
+      "code": "-- ✅ Good\nCREATE TABLE [dbo].[user_roles] ([ID] INT IDENTITY(1,1) PRIMARY KEY, [role_name] NVARCHAR(100) NOT NULL);\n\n-- ❌ Avoid\nCREATE TABLE [dbo].[Order] ([1id] INT, [User Name] NVARCHAR(100));"
+    },
+    {
+      "id": "ui-defaults",
+      "icon": "⚙️",
+      "title": "Recommended UI Defaults",
+      "type": "table",
+      "columns": ["Option", "Default", "When to change"],
+      "rows": [
+        ["Schema", "`dbo`", "Change only when your objects belong to another SQL schema"],
+        ["Identity / auto increment", "On for first `ID`-style PK column", "Turn off for natural keys or externally assigned IDs"],
+        ["Type family", "`NVARCHAR` for text", "Use `VARCHAR` only when Unicode is not needed"],
+        ["Trust server certificate", "Off", "Turn on for local/dev servers with self-signed certs"]
+      ]
+    },
+    {
+      "id": "tips",
+      "icon": "💡",
+      "title": "Quick Tips",
+      "type": "tips",
+      "items": [
+        "Always schema-qualify tables in shared environments: `SELECT * FROM [dbo].[Users]`.",
+        "Use `SELECT TOP (n)` for quick inspection queries.",
+        "Prefer explicit column lists over `SELECT *` in saved queries and application SQL.",
+        "For paging, always pair `OFFSET ... FETCH` with a stable `ORDER BY`.",
+        "If you move between databases with the same table names, verify both the database and schema before editing data."
+      ]
+    },
+    {
+      "id": "errorlog-recommendation",
+      "icon": "🧾",
+      "title": "Recommendation: Create `dbo.ErrorLog`",
+      "type": "concepts",
+      "items": [
+        {
+          "title": "Use one shared error log table",
+          "text": "SQL Server system logs are for server-level events, not database logic failures. A central `dbo.ErrorLog` table gives you one place to capture when, where, and why an error happened across procedures, triggers, jobs, and maintenance scripts.",
+          "bullets": [
+            "Use TRY/CATCH in procedures, triggers, jobs, and maintenance scripts.",
+            "In the CATCH block, insert the error details into `dbo.ErrorLog`.",
+            "Without `dbo.ErrorLog`, database logic can fail with no trace, making debugging much harder.",
+            "Open the MSSQL connection in this app.",
+            "Open the Stored Procedure designer / SP workflow.",
+            "Choose the template `Create ErrorLog Table`.",
+            "Create `dbo.ErrorLog` once from the `Create ErrorLog Table` template."
+          ],
+          "code": "Create it once from the `Create ErrorLog Table` template.",
+          "note": "Create `dbo.ErrorLog` only once per database. The generated script checks whether the table already exists before creating it."
+        }
+      ]
+    },
+    {
+      "id": "sp-workflow",
+      "icon": "🧪",
+      "title": "Stored Procedure Workflow: Parse → PreTest → Create",
+      "type": "concepts",
+      "items": [
+        {
+          "title": "Overview",
+          "text": "The SP designer uses a 3-stage gate flow. Each stage must pass before the next becomes available. This prevents creating broken procedures in the database.",
+          "bullets": [
+            "Stage 1 — SP Parse: compiles the procedure in SQL Server without executing it.",
+            "Stage 2 — SP PreTest: runs the procedure in a real transaction that is always rolled back.",
+            "Stage 3 — Create SP: creates or replaces the procedure in the database."
+          ]
+        },
+        {
+          "title": "Stage 1 · SP Parse",
+          "text": "Sends the generated procedure SQL to SQL Server using `SET NOEXEC ON`. The engine compiles the SQL and checks syntax without running any DML.",
+          "bullets": [
+            "Catches syntax errors, unknown column references, and type mismatches.",
+            "Runs a structure checklist: input validation, TRY/CATCH, SET NOCOUNT ON, output parameters, result set.",
+            "Parse must succeed (✅ or ⚠ with warnings) before PreTest unlocks."
+          ],
+          "note": "A ⚠ warning means the SQL compiles but one or more best-practice guards are missing. You can still proceed to PreTest."
+        },
+        {
+          "title": "Stage 2 · SP PreTest",
+          "text": "Creates a disposable copy of the procedure (name suffixed with `__db1hub_test`), executes it inside a `BEGIN TRANSACTION`, then always issues `ROLLBACK`. No data is ever committed.",
+          "bullets": [
+            "Uses auto-generated test parameter values: strings get `N'DB1Hub test'`, integers get `1`, bits get `1`, dates get `CAST('2026-01-01' AS DATE)`.",
+            "Captures an execution flow log from `#tmp_SP_test_log` — one row per code block.",
+            "Reports each block: Validation, Data Read, TRY/CATCH, Variable Assignment, Return / Result.",
+            "All 7 blocks ✅ means the procedure ran to completion without a runtime error.",
+            "The disposable procedure is dropped at end of the PreTest batch."
+          ],
+          "code": "-- What PreTest sends internally (simplified):\nBEGIN TRANSACTION;\nEXEC sys.sp_executesql N'CREATE OR ALTER PROCEDURE [dbo].[usp_X__db1hub_test] ...';\nEXEC [dbo].[usp_X__db1hub_test] @Param = N''DB1Hub test'', ...;\nSELECT * FROM #tmp_SP_test_log;\nROLLBACK;",
+          "note": "PreTest must pass (✅ all blocks) before the Create SP button becomes active."
+        },
+        {
+          "title": "Stage 3 · Create SP",
+          "text": "Sends `CREATE OR ALTER PROCEDURE` to the live database, then immediately runs a server test EXEC to confirm the procedure works after creation.",
+          "bullets": [
+            "Uses `CREATE OR ALTER PROCEDURE` — safe to run even if the procedure already exists.",
+            "Server test runs the real procedure with the same auto-generated test values.",
+            "On success: shows the procedure name, create time, and server test time.",
+            "On failure: shows the SQL Server error code, line number, and message."
+          ],
+          "code": "-- Script copied to clipboard:\nUSE [yourdb]\nGO\nSET ANSI_NULLS ON\nGO\nSET QUOTED_IDENTIFIER ON\nGO\nDROP PROCEDURE IF EXISTS dbo.usp_X;\nGO\nCREATE PROCEDURE dbo.usp_X ...\nGO",
+          "note": "The clipboard copy button exports the full SSMS-compatible script with USE, SET, DROP, and GO separators using Windows line endings (CRLF)."
+        }
+      ]
+    },
+    {
+      "id": "learn-more",
+      "icon": "📚",
+      "title": "Learn More",
+      "type": "links",
+      "items": [
+        { "label": "SQL Server Documentation Home", "url": "https://learn.microsoft.com/en-us/sql/sql-server/" },
+        { "label": "Transact-SQL Reference", "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver17" },
+        { "label": "CREATE TABLE", "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql?view=sql-server-ver17" },
+        { "label": "SQL Server Data Types", "url": "https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-types-transact-sql?view=sql-server-ver17" },
+        { "label": "TOP Clause", "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql?view=sql-server-ver17" },
+        { "label": "SQL Server FAQ", "url": "https://learn.microsoft.com/en-us/sql/sql-server/faq-frequently-asked-questions?view=sql-server-ver17" }
+      ]
+    },
+    {
+      "id": "community",
+      "icon": "🌐",
+      "title": "Popular Community Resources",
+      "type": "links_desc",
+      "items": [
+        { "label": "SQLServerTutorial.net", "url": "https://www.sqlservertutorial.net/", "desc": "Beginner-friendly lessons and examples for T-SQL, tables, joins, indexes, and administration basics." },
+        { "label": "MSSQLTips", "url": "https://www.mssqltips.com/", "desc": "Large archive of practical SQL Server articles, troubleshooting guides, and admin tips." },
+        { "label": "Stack Overflow — sql-server tag", "url": "https://stackoverflow.com/questions/tagged/sql-server", "desc": "Real-world Q&A for SQL Server syntax, errors, performance, and edge cases." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Ignore all markdown and text files
+*.md
+*.txt
+**/*.md
+**/*.txt
+
+### Ignore all README files
+
+README*.md
+**/README*.md
+
+### Ignore documentation directories
+
+README/
+docs/
+
+### Ignore generated files
+
+node_modules/
+.svelte-kit/
+dist/
+build/

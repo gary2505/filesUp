@@ -1,0 +1,40 @@
+[workspace]
+name = "tauri-db"
+version = "0.1.0"
+edition = "2021"
+resolver = "2"
+
+# Core modules
+members = [
+    "storage-engine",
+    "memory-management",
+    "transaction-durability",
+    "monitoring-telemetry",
+    "security-authorization",
+    "schema-evolution",
+    "discovery-networking",
+    "cluster-replication",
+    "query-engine",
+    "index-search",
+    "backup-pitr",
+    "studio-ui",
+    "sdk-integration",
+    "configuration-lifecycle",
+    "integration-tests"
+]
+
+[workspace.dependencies]
+# Common dependencies - minimal set
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+zstd-safe = "5.0"
+anyhow = "1.0"
+thiserror = "1.0"
+async-trait = "0.1"
+futures = "0.3"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+lru = "0.12"

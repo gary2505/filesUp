@@ -1,0 +1,70 @@
+{
+	"version": 1,
+	"items": [
+		{
+			"id": "desktop",
+			"name": "Desktop",
+			"path": "${HOME}/Desktop",
+			"icon": "desktop",
+			"locked": true,
+			"checked": true
+		},
+		{
+			"id": "documents",
+			"name": "Documents",
+			"path": "${HOME}/Documents",
+			"icon": "documents",
+			"locked": true,
+			"checked": true
+		},
+		{
+			"id": "downloads",
+			"name": "Downloads",
+			"path": "${HOME}/Downloads",
+			"icon": "downloads",
+			"locked": true,
+			"checked": true
+		},
+		{
+			"id": "music",
+			"name": "Music",
+			"path": "${HOME}/Music",
+			"icon": "music",
+			"locked": true,
+			"checked": true
+		},
+		{
+			"id": "pictures",
+			"name": "Pictures",
+			"path": "${HOME}/Pictures",
+			"icon": "pictures",
+			"locked": true,
+			"checked": true
+		},
+		{
+			"id": "videos",
+			"name": "Movies",
+			"path": "${HOME}/Movies",
+			"icon": "videos",
+			"locked": true,
+			"checked": true
+		},
+
+		{
+			"id": "dev",
+			"name": "Dev",
+			"path": "${HOME}/Dev",
+			"icon": "folder",
+			"locked": false,
+			"checked": true
+		},
+		{
+			"id": "scratch",
+			"name": "Scratch",
+			"path": "${HOME}/Scratch",
+			"icon": "folder",
+			"locked": false,
+			"checked": false
+		}
+	]
+}

@@ -1,0 +1,8 @@
+id = "076"
+name = "JS Error Path: Disk Space (catch block)"
+runner = "test_js_error_disk_space"
+priority = 11
+tags = ["error", "js", "disk", "catch", "p11"]
+
+[target]
+path = "V:\\filesUp\\.ai\\test-arena\\js-err"

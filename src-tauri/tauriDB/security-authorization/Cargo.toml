@@ -1,0 +1,27 @@
+[package]
+name = "security-authorization"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# Cryptography
+ring = "0.17"  # For encryption
+aes-gcm = "0.10"  # AES-GCM for symmetric encryption
+argon2 = "0.5"    # Password hashing
+
+# Authorization
+jsonwebtoken = "9.0"  # JWT for tokens
+
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# Dependencies on other modules
+storage-engine = { path = "../storage-engine" }

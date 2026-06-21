@@ -1,0 +1,13 @@
+id = "DeleteEngine.TrashFolder"
+name = "Delete Folder to Recycle Bin"
+runner = "delete_to_trash_folder"
+restart = "normal"
+
+[description]
+what = "Folder + contents deleted to Windows Recycle Bin"
+how = "create folder with 10 files → call delete_stage_and_purge(is_permanently=false) → verify BIN_OK"
+expected = "Events: TRY_BIN, BIN_OK. Folder moved to Recycle Bin atomically"
+
+[target]
+path = "W:\\Atest\\003-folder"
+type = "dir"

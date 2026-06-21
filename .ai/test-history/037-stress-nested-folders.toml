@@ -1,0 +1,13 @@
+id = "037"
+name = "Stress Test: 100-Level Nested Folders"
+runner = "test_stress_nested_folders"
+restart = "normal"
+
+[description]
+what = "Verify handling of deeply nested folder structure (100 levels)"
+how = "create 100-level nested folders with files → delete from top → verify recursive deletion"
+expected = "Events: STRESS_START, NESTED_DEPTH_DETECTED, STRESS_COMPLETE. All nested content deleted"
+
+[target]
+path = "W:\\Atest\\037-stress-nested"
+type = "dir"

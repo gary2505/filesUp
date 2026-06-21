@@ -1,0 +1,13 @@
+id = "029"
+name = "Handle Permission Denied Error"
+runner = "test_permission_denied"
+restart = "normal"
+
+[description]
+what = "Verify graceful handling of permission-denied errors during deletion"
+how = "simulate permission-denied scenario → log PERM_DENIED event → verify error handling"
+expected = "Events: PERM_DENIED, ERROR_HANDLED. Operation fails gracefully with clear error message"
+
+[target]
+path = "W:\\Atest\\029-permission"
+type = "dir"

@@ -1,0 +1,8 @@
+id = "075"
+name = "Error Path: Network Disconnected"
+runner = "test_error_network_disconnected"
+priority = 11
+tags = ["error", "network", "p11"]
+
+[target]
+path = "V:\\filesUp\\.ai\\test-arena\\err-network"

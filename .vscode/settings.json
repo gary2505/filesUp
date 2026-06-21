@@ -1,0 +1,42 @@
+{
+	"typescript.tsdk": "node_modules/typescript/lib",
+	"files.exclude": {
+		"**/.git": true,
+		"**/.svelte-kit": true,
+		"**/node_modules": true,
+		"README/OLD/**": true
+	},
+	"search.exclude": {
+		"**/.svelte-kit": true,
+		"**/node_modules": true,
+		"README/OLD/**": true,
+		"README/Backup/**": true
+	},
+	"cSpell.words": [
+		"eprintln",
+		"filesup",
+		"nopanels",
+		"pathbuf",
+		"rwlock",
+		"serde",
+		"SYSWATCH",
+		"tauri",
+		"tokio",
+		"uuid",
+		"walkdir"
+	],
+	"github.copilot.chat.agent.autoFix": true,
+	"github.copilot.chat.anthropic.tools.websearch.enabled": true,
+	"github.copilot.chat.codesearch.enabled": true,
+	"github.copilot.chat.languageContext.fix.typescript.enabled": true,
+	"github.copilot.chat.languageContext.inline.typescript.enabled": true,
+	"github.copilot.chat.languageContext.typescript.enabled": true,
+	"github.copilot.chat.languageContext.typescript.includeDocumentation": true,
+	"github.copilot.chat.notebook.enhancedNextEditSuggestions.enabled": true,
+	"github.copilot.chat.tools.memory.enabled": true,
+	"github.copilot.chat.anthropic.tools.websearch.userLocation": {},
+	"github.copilot.chat.generateTests.codeLens": true,
+	"github.copilot.chat.githubMcpServer.enabled": true,
+	"github.copilot.chat.alternateGeminiModelFPrompt.enabled": false,
+	"github.copilot.chat.alternateGptPrompt.enabled": true
+}

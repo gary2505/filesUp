@@ -1,0 +1,13 @@
+id = "043"
+name = "Limits: Max Concurrent Deletes"
+runner = "test_limits_concurrent"
+restart = "normal"
+
+[description]
+what = "Test maximum concurrent delete operations without resource exhaustion"
+how = "simulate 50 concurrent deletion tasks → monitor resource usage → verify stability"
+expected = "Events: LIMIT_TEST_START, CONCURRENCY_REACHED, LIMIT_TEST_COMPLETE. No resource errors"
+
+[target]
+path = "W:\\Atest\\043-limits-concurrent"
+type = "dir"

@@ -1,0 +1,22 @@
+[package]
+name = "studio-ui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# Tauri for the studio app - TODO: Add back when implementing UI
+# tauri = "2.0"
+
+uuid = { workspace = true }
+chrono = { workspace = true }
+
+# Dependencies on other modules
+sdk-integration = { path = "../sdk-integration" }

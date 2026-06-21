@@ -1,0 +1,13 @@
+id = "WorkerPool.BatchCancelCheck"
+name = "Batch Cancel Check Mechanism"
+runner = "test_batch_cancel_check"
+restart = "normal"
+
+[description]
+what = "Verify cancel checked periodically during batch operations"
+how = "Create 50 files → simulate cancel → verify batch boundary"
+expected = "Cancellation detected at batch check interval"
+
+[target]
+path = "W:\\Atest\\017-batch-cancel"
+type = "dir"

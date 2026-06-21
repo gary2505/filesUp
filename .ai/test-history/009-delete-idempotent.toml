@@ -1,0 +1,13 @@
+id = "DeleteSystem.Test5"
+name = "Win32 Idempotent Delete (NotFound=Success)"
+runner = "test_win32_idempotent_delete"
+restart = "normal"
+
+[description]
+what = "Verifies delete handles already-deleted files gracefully on Windows"
+how = "Delete test file twice (second time file already gone), verify both log as OK"
+expected = "llog.md contains DELETE_FIRST_OK and DELETE_SECOND_OK events (NotFound treated as success)"
+
+[target]
+path = "W:\\Atest\\test-idempotent-5"
+type = "dir"

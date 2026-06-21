@@ -1,0 +1,27 @@
+[package]
+name = "storage-engine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# Storage backends
+# sled = "0.34.0"  # Embedded database for persistence - temporarily disabled due to zstd issue
+lru = "0.12"   # LRU cache for in-memory
+
+# Serialization - TODO: Add back when implementing snapshots
+# rkyv = { version = "0.7", features = ["validation"] }  # For snapshots and replication
+
+zstd-safe = { workspace = true }
+
+# Utilities
+uuid = { version = "1.0", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }

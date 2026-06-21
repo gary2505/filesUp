@@ -1,0 +1,28 @@
+[package]
+name = "discovery-networking"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true, features = ["net", "io-util"] }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# Networking
+tokio-util = "0.7"
+bytes = "1.0"
+
+# mDNS discovery
+mdns = "3.0"
+
+# TLS
+rustls = "0.23"
+rustls-pemfile = "2.0"
+tokio-rustls = "0.26"
+
+uuid = { workspace = true }
+chrono = { workspace = true }

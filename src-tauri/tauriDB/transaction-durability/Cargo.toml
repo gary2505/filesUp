@@ -1,0 +1,22 @@
+[package]
+name = "transaction-durability"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { workspace = true }
+tokio = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+tracing = { workspace = true }
+
+# For WAL and durability
+crc32fast = "1.3"  # For checksums
+bincode = "1.3"    # For serialization
+uuid = { workspace = true, features = ["serde"] }
+chrono = { workspace = true }
+
+# Storage engine
+storage-engine = { path = "../storage-engine" }

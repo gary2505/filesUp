@@ -1,0 +1,13 @@
+id = "049"
+name = "Staging: Threshold Cleanup"
+runner = "test_staging_threshold"
+restart = "normal"
+
+[description]
+what = "Test staging cleanup when exceeding 500MB threshold"
+how = "create files to approach staging limit → verify cleanup triggers → verify space reclaimed"
+expected = "Events: STAGING_THRESHOLD_CHECK, CLEANUP_TRIGGERED, SPACE_RECLAIMED. Threshold protection works"
+
+[target]
+path = "W:\\Atest\\049-staging-threshold"
+type = "dir"

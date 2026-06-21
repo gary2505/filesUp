@@ -1,0 +1,13 @@
+id = "067"
+name = "Error Path: Permission Denied"
+runner = "test_error_permission_denied"
+restart = "normal"
+
+[description]
+what = "Test deletion of read-only file (permission denied)"
+how = "Create file, remove write permissions, attempt delete"
+expected = "Should catch permission error and log to debug bundle"
+
+[target]
+path = "V:\\filesUp\\target\\test-067"
+type = "file"

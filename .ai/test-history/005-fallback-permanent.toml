@@ -1,0 +1,13 @@
+id = "DeleteEngine.FallbackPermanent"
+name = "Fallback to Permanent Delete (Network Path)"
+runner = "delete_fallback_network_path"
+restart = "normal"
+
+[description]
+what = "Network path where Recycle Bin fails, fallback to permanent delete"
+how = "create test folder on W:\\ simulating network → delete → verify FALLBACK_PERMANENT"
+expected = "Events: TRY_BIN, BIN_FAIL, FALLBACK_PERMANENT, PERMANENT_OK"
+
+[target]
+path = "W:\\Atest\\005-network-sim"
+type = "dir"

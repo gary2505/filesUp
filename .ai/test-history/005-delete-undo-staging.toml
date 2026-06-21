@@ -1,0 +1,13 @@
+id = "DeleteSystem.Test3"
+name = "UNDO after Staging Delete"
+runner = "test_undo_staging_delete"
+restart = "normal"
+
+[description]
+what = "Verifies files can be restored from staging via UNDO"
+how = "Stage delete a file, then immediately undo, verify file restored"
+expected = "llog.md contains STAGE_AND_UNDO, UNDO_RESTORE_OK, VERIFY_UNDO_OK events"
+
+[target]
+path = "W:\\Atest\\test-undo-staging-3"
+type = "dir"

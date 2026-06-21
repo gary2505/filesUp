@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "check-after-ai-tab-removal",
+			"type": "shell",
+			"command": "pnpm",
+			"args": [
+				"check"
+			],
+			"isBackground": false,
+			"group": "test"
+		}
+	]
+}

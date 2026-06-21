@@ -1,0 +1,13 @@
+id = "057"
+name = "Janitor: Performance with 1000 Entries"
+runner = "test_janitor_performance"
+restart = "normal"
+
+[description]
+what = "Test janitor performance with 1000+ staging entries"
+how = "simulate 1000 old entries → run janitor → measure cleanup time"
+expected = "Events: JANITOR_PERF_START, ENTRIES_PROCESSED, JANITOR_PERF_COMPLETE. Completes <30s"
+
+[target]
+path = "W:\\Atest\\057-janitor-perf"
+type = "dir"

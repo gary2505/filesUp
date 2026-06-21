@@ -1,0 +1,8 @@
+id = "072"
+name = "Error Path: Operation Cancelled"
+runner = "test_error_operation_cancelled"
+priority = 11
+tags = ["error", "cancel", "p11"]
+
+[target]
+path = "V:\\filesUp\\.ai\\test-arena\\err-cancel"

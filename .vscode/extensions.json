@@ -1,0 +1,4 @@
+{
+	"recommendations": [],
+	"unwantedRecommendations": ["davidanson.vscode-markdownlint", "markdownlint.markdownlint"]
+}

@@ -1,0 +1,51 @@
+{
+  "component": "P23ActionsPanel",
+  "mount": "Tab1Layout.svelte between P2 and P3",
+  "layout": {
+    "type": "vertical-toolbar",
+    "widthPx": 56,
+    "sections": ["compare", "options", "filters", "actions", "status"],
+    "ui": "DaisyUI + Tailwind"
+  },
+  "state": {
+    "mode": "two-way | three-way",
+    "sideMapping": {
+      "twoWay": { "left": "P2", "right": "P3" },
+      "threeWay": { "left": "P1", "base": "P2", "right": "P3" }
+    },
+    "scan": "quick | deep",
+    "match": "name | size | date | name+size | name+size+date",
+    "includeGlobs": ["*.txt", "*.pdf"],
+    "excludeGlobs": [".*", "node_modules/**", ".git/**"],
+    "filters": {
+      "show": "all | diffs | same | left-only | right-only | errors | conflicts(3way)",
+      "toggles": ["ignoreCase", "ignoreOsMeta", "ignoreVcs", "ignoreHidden", "ignoreLineEndings(text)"]
+    },
+    "session": {
+      "active": true,
+      "sessionId": "string",
+      "progress": { "scanned": 0, "hashed": 0, "queuedHash": 0 },
+      "stats": { "total": 0, "same": 0, "diff": 0, "leftOnly": 0, "rightOnly": 0, "errors": 0 }
+    }
+  },
+  "controls": [
+    {
+      "id": "compareButton",
+      "type": "icon-button",
+      "icon": "⇄",
+      "enabledWhen": "pathsReady",
+      "onClick": "COMPARE_START or COMPARE_STOP"
+    },
+    { "id": "modeDropdown", "type": "dropdown", "items": ["2-way", "3-way"] },
+    { "id": "scanToggle", "type": "segmented", "items": ["Quick", "Deep"] },
+    { "id": "matchDropdown", "type": "dropdown", "items": ["Name", "Size", "Date", "Name+Size", "Name+Size+Date"] },
+    { "id": "patternsPopup", "type": "popover", "fields": ["includeGlobs", "excludeGlobs"] },
+    { "id": "filterDropdown", "type": "dropdown", "items": ["All", "Diffs", "Same", "Left-only", "Right-only", "Errors", "Conflicts"] },
+    { "id": "actionsGroup", "type": "icon-buttons", "items": ["Copy→", "←Copy", "Mirror→", "←Mirror", "DeleteL", "DeleteR"] },
+    { "id": "status", "type": "mini-status", "shows": ["progress", "counts", "activeBadge"] }
+  ],
+  "events": {
+    "frontendLogs": ["P23_COMPARE_START", "P23_COMPARE_STOP", "P23_COMPARE_FAIL"],
+    "backendEvents": ["SessionStarted", "Progress", "NodeBatchUpsert", "Completed", "Cancelled", "Error"]
+  }
+}

@@ -1,0 +1,13 @@
+id = "047"
+name = "Staging: Folder Growth During Deletes"
+runner = "test_staging_growth"
+restart = "normal"
+
+[description]
+what = "Verify staging folder grows correctly as files are deleted to trash"
+how = "delete 50 files to staging → measure staging size growth → log metrics"
+expected = "Events: STAGING_GROWTH_START, STAGING_SIZE, STAGING_GROWTH_COMPLETE. Folder size increases predictably"
+
+[target]
+path = "W:\\Atest\\047-staging-growth"
+type = "dir"

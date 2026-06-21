@@ -1,0 +1,13 @@
+id = "069"
+name = "Error Path: File Locked"
+runner = "test_error_file_locked"
+restart = "normal"
+
+[description]
+what = "Test deletion of locked file (file in use)"
+how = "Create file, open file handle, attempt delete while held"
+expected = "Should catch file-in-use error and log to debug bundle"
+
+[target]
+path = "V:\\filesUp\\target\\test-069"
+type = "file"
